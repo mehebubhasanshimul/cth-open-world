@@ -75,11 +75,11 @@ body.lefty #btns{right:auto;left:calc(18px + env(safe-area-inset-left))}
 <div class="hud" id="top">
  <div class="card"><div id="logo">🇧🇩 CTH <span>OPEN WORLD 3D</span></div><div id="credit">MEHEBUB HASAN SHIMUL · CYBER TEAM HELP</div>
  <div class="bar" id="hp"><i style="width:100%"></i></div><div class="bar" id="en"><i style="width:100%"></i></div></div>
- <div class="card" id="stats"><div>🪙 <b id="coins">0</b> &nbsp;<span id="clock">🕘 09:00</span> <span id="wicon">☀️</span></div><div id="loc">🏡 গ্রাম</div><div id="wanted"></div><div id="weaponHud">🔪 ছুরি</div><div id="speed"></div></div>
+ <div class="card" id="stats"><div>🪙 <b id="coins">0</b> &nbsp;<span id="clock">🕘 09:00</span> <span id="wicon">☀️</span></div><div id="loc">🏡 গ্রাম</div><div id="wanted"></div><div id="weaponHud">🔪 ছুরি</div><div id="levelHud">⭐ লেভেল ১ · XP 0</div><div id="speed"></div></div>
 </div>
 <div class="hud" id="menuBtns">
  <button id="btnWeather" title="আবহাওয়া">☀️</button><button id="btnHorn" title="হর্ন (H)">📯</button><button id="btnSound" title="সাউন্ড">🔊</button><button id="btnVoice" title="বাংলা ভয়েস">🗣️</button>
- <button id="btnMap" title="বাংলাদেশ ম্যাপ">🗺️</button><button id="btnCam" title="ক্যামেরা">🎥</button><button id="btnFull" title="ফুলস্ক্রিন">⛶</button><button id="btnQuality" title="সেটিংস">⚙️</button><button id="btnGuide" title="গাইড">❓</button><button id="btnPause" title="বিরতি">⏸️</button>
+ <button id="btnProfile" title="প্রোফাইল">👤</button><button id="btnMap" title="বাংলাদেশ ম্যাপ">🗺️</button><button id="btnCam" title="ক্যামেরা">🎥</button><button id="btnFull" title="ফুলস্ক্রিন">⛶</button><button id="btnQuality" title="সেটিংস">⚙️</button><button id="btnGuide" title="গাইড">❓</button><button id="btnPause" title="বিরতি">⏸️</button>
 </div>
 <div class="hud card" id="mission"><b>🎯 মিশন</b> <span id="arrow">⬆️</span><div id="missionText">লোড হচ্ছে…</div><div class="small" id="missionDist"></div></div>
 <canvas id="minimap" width="280" height="216"></canvas>
@@ -91,7 +91,7 @@ body.lefty #btns{right:auto;left:calc(18px + env(safe-area-inset-left))}
 <div class="overlay" id="start"><div class="box">
  <h1>🇧🇩 CTH <span>OPEN WORLD 3D</span></h1>
  <p><b>MEHEBUB HASAN SHIMUL · CYBER TEAM HELP</b></p>
- <p>বাংলাদেশের গ্রাম থেকে শহর — নদী, সেতু, বাজার, মসজিদ, স্কুল, বাসস্ট্যান্ড আর শপিং মার্কেট। ১৪টা মিশন, নীলার সাথে ঘোরা, হাট, রেলস্টেশন, ক্রিকেট, মাছ ধরা — রিকশা, CNG, নৌকা, গাড়ি, হেলিকপ্টার, ফাইটার জেট সব চালাও!</p>
+ <p>বাংলাদেশের গ্রাম থেকে শহর — নদী, সেতু, বাজার, মসজিদ, স্কুল, বাসস্ট্যান্ড আর শপিং মার্কেট। ২২টা মিশন, সাইবার ক্যাফেতে সিকিউরিটি শেখা, নাইট ক্লাবে নাচ, মাফিয়া-আর্মি মিশন, নীলা আর বন্ধু রাফির সাথে ঘোরা, হাট, রেলস্টেশন, ক্রিকেট, মাছ ধরা — রিকশা, CNG, নৌকা, গাড়ি, হেলিকপ্টার, ফাইটার জেট সব চালাও!</p>
  <div id="loadBox" style="margin:12px auto;max-width:420px"><div id="loadText" style="font-weight:800">⏳ 3D লাইব্রেরি লোড হচ্ছে…</div><div style="height:12px;background:rgba(255,255,255,.15);border-radius:99px;overflow:hidden;margin-top:8px"><i id="loadBar" style="display:block;height:100%;width:8%;background:linear-gradient(90deg,#00e676,#ffc400);transition:width .4s"></i></div></div>
  <button id="playBtn" disabled style="opacity:.55">⏳ লোড হচ্ছে…</button>
  <p class="small">🎮 WASD/তীর = চলা · Shift = দৌড় · Space = লাফ · E = কথা/কাজ · F = যানবাহন (গাড়ি/রিকশা/CNG/নৌকা)<br>🖱️/👆 ড্র্যাগ = ক্যামেরা ঘোরানো · মোবাইলে জয়স্টিক + বাটন</p>
@@ -121,7 +121,7 @@ body.lefty #btns{right:auto;left:calc(18px + env(safe-area-inset-left))}
  <div id="mapResults"></div>
  <div class="row"><button class="closeOv">বন্ধ করো</button></div></div></div>
 <div class="overlay" id="guideOv"><div class="box"><h2>❓ গাইড</h2>
- <p>🏃 চলা: WASD / তীর / জয়স্টিক<br>⚡ দৌড়: Shift বা 🏃 বাটন · ⬆️ লাফ: Space<br>✋ কথা/কাজ: E বাটন (NPC, দোকান, মাছ ধরা 🎣 পুকুরঘাটে, ক্রিকেট 🏏 মাঠে, চায়ের কাজ ☕, ডেলিভারি 📦 বোর্ডে)<br>🚗 যানবাহন: গাড়ি/রিকশা/CNG/নৌকার কাছে F — আবার F চাপলে নামবে<br>👮 মানুষ/গাড়িতে ধাক্কা দিলে পুলিশ তাড়া করবে, জরিমানা হবে!<br>🚉 দক্ষিণে রেলস্টেশন, পশ্চিমে হাট, পূর্বে ক্রিকেট মাঠ, দক্ষিণ-পশ্চিমে সেনা বিমান ঘাঁটি<br>💚 নীলার সাথে কথা বললে সে তোমার সাথে ঘুরবে<br>🔫 অস্ত্র: Q = বদলাও, X/🎯 = ফায়ার, R = রিলোড (শুটিং রেঞ্জে টার্গেট মারো)<br>🚁 হেলিকপ্টার/জেট: F = ওঠো, Space/⬆️ = উপরে, Shift/🏃 = নিচে<br>🗣️ বাংলা ভয়েস: উপরের বাটনে অন/অফ<br>🧎 বসো: Z / 🧎 বাটন · 📍 পিন: 📍 বাটন বা মিনিম্যাপে ট্যাপ, গোলাপি তীর অনুসরণ করো<br>🚌 সব যান: বাস, লেগুনা, ট্রাফিকের গাড়ি/CNG/রিকশা/নৌকা, ট্রেনেও ওঠা যায় — কাছে গেলে প্রম্পট আসবে, F চাপো<br>🗺️ বড় ম্যাপ: কক্সবাজার, সুন্দরবন, বান্দরবান, বন্দর, বিশ্ববিদ্যালয়, চা বাগান, হাওর<br>🖱️ ক্যামেরা: স্ক্রিন ড্র্যাগ করো, স্ক্রল = জুম<br>🎯 হলুদ তীর + মিনিম্যাপের সোনালি বিন্দু = মিশনের জায়গা<br>🌦️ উপরের বাটনে আবহাওয়া বদলাও: রোদ / বৃষ্টি / শীতের কুয়াশা-তুষার<br>📯 হর্ন: H বাটন বা 📯 বাটন<br>🪙 কয়েন জমাও, বাজারে খাবার কিনে শক্তি বাড়াও<br>💾 অগ্রগতি নিজে নিজে সেভ হয়</p>
+ <p>🏃 চলা: WASD / তীর / জয়স্টিক<br>⚡ দৌড়: Shift বা 🏃 বাটন · ⬆️ লাফ: Space<br>✋ কথা/কাজ: E বাটন (NPC, দোকান, মাছ ধরা 🎣 পুকুরঘাটে, ক্রিকেট 🏏 মাঠে, চায়ের কাজ ☕, ডেলিভারি 📦 বোর্ডে)<br>🚗 যানবাহন: গাড়ি/রিকশা/CNG/নৌকার কাছে F — আবার F চাপলে নামবে<br>👮 মানুষ/গাড়িতে ধাক্কা দিলে পুলিশ তাড়া করবে, জরিমানা হবে!<br>🚉 দক্ষিণে রেলস্টেশন, পশ্চিমে হাট, পূর্বে ক্রিকেট মাঠ, দক্ষিণ-পশ্চিমে সেনা বিমান ঘাঁটি<br>💚 নীলার সাথে কথা বললে সে তোমার সাথে ঘুরবে<br>🔫 অস্ত্র: Q = বদলাও, X/🎯 = ফায়ার, R = রিলোড (শুটিং রেঞ্জে টার্গেট মারো)<br>🚁 হেলিকপ্টার/জেট: F = ওঠো, Space/⬆️ = উপরে, Shift/🏃 = নিচে<br>🗣️ বাংলা ভয়েস: উপরের বাটনে অন/অফ<br>🧎 বসো: Z / 🧎 বাটন · 📍 পিন: 📍 বাটন বা মিনিম্যাপে ট্যাপ, গোলাপি তীর অনুসরণ করো<br>🚌 সব যান: বাস, লেগুনা, ট্রাফিকের গাড়ি/CNG/রিকশা/নৌকা, ট্রেনেও ওঠা যায় — কাছে গেলে প্রম্পট আসবে, F চাপো<br>🗺️ বড় ম্যাপ: কক্সবাজার, সুন্দরবন, বান্দরবান, বন্দর, বিশ্ববিদ্যালয়, চা বাগান, হাওর<br>🖱️ ক্যামেরা: স্ক্রিন ড্র্যাগ করো, স্ক্রল = জুম<br>🎯 হলুদ তীর + মিনিম্যাপের সোনালি বিন্দু = মিশনের জায়গা<br>🌦️ উপরের বাটনে আবহাওয়া বদলাও: রোদ / বৃষ্টি / শীতের কুয়াশা-তুষার<br>📯 হর্ন: H বাটন বা 📯 বাটন<br>🪙 কয়েন জমাও, বাজারে খাবার কিনে শক্তি বাড়াও<br>💻 সাইবার ক্যাফে (শহরে): ভেতরে ঢুকে কম্পিউটারে E = পাসওয়ার্ড/ফিশিং/2FA পাঠ + কুইজ<br>🎧 নাইট ক্লাব: ড্যান্স ফ্লোরে E = নাচের মিনি-গেম, জুস বার<br>🧡 বন্ধু রাফি (চায়ের দোকানের কাছে): E চাপলে সাথে ঘুরবে<br>👤 প্রোফাইল: লেভেল/XP, অ্যাচিভমেন্ট, দৈনিক পুরস্কার, পোশাক<br>💾 অগ্রগতি নিজে নিজে সেভ হয়</p>
  <div class="row"><button class="closeOv">বন্ধ করো</button></div></div></div>
 <div class="overlay" id="miniOv"><div class="box"><h2 id="miniTitle">🎮 মিনি-গেম</h2>
  <p id="miniText"></p>
@@ -130,6 +130,12 @@ body.lefty #btns{right:auto;left:calc(18px + env(safe-area-inset-left))}
   <div id="miniMark" style="position:absolute;top:-2px;bottom:-2px;width:7px;background:#ffc400;border-radius:4px;box-shadow:0 0 12px #ffc400"></div></div>
  <div class="row"><button id="miniBtn" style="font-size:19px;padding:14px 30px">🎯 এখনই!</button><button id="miniClose">বন্ধ করো</button></div>
  <p class="small">সবুজ জায়গায় মার্কার এলে বাটন / Space / E চাপো</p></div></div>
+<div class="overlay" id="profileOv"><div class="box"><h2>👤 আমার প্রোফাইল — PRO</h2>
+ <div id="profBody"></div>
+ <div class="row"><button id="dailyBtn">🎁 দৈনিক পুরস্কার</button><button class="closeOv">বন্ধ করো</button></div></div></div>
+<div class="overlay" id="quizOv"><div class="box"><h2 id="quizTitle">💻 সাইবার ক্যাফে</h2>
+ <div id="quizBody"></div>
+ <div class="row"><button class="closeOv">বন্ধ করো</button></div></div></div>
 <div class="overlay" id="shopOv"><div class="box"><h2>🛒 বাজারের দোকান</h2><p>🪙 তোমার কয়েন: <b id="shopCoins">0</b></p><div id="shopList"></div>
  <div class="row"><button class="closeOv">বন্ধ করো</button></div></div></div>
 
@@ -1355,6 +1361,169 @@ function updatePack2(dt,active,focus){
   if(t.respawn<=0){t.alive=true;t.mesh.visible=true;}}
 }
 
+
+// ---------- 🚀 PACK 3: Cyber Cafe + Night Club interiors, mafia, friend ----------
+const CAFE={x:46,z:-14},CLUB={x:-46,z:-14},MAFIA={x:104,z:-14};
+const cafeBlink=[],clubTiles=[],clubDancers=[];
+let cafeRoof,cafeFront,clubRoof,clubFront,discoBall,clubLight,cafeLight;
+function interiorBuilding(cx,cz,w,d,wallCol,accent,signText,signBg){
+ const g=new THREE.Group();scene.add(g);const H=6.2,t=0.45;
+ const floor=new THREE.Mesh(new THREE.PlaneGeometry(w,d),stdMat(0x3a4149));
+ floor.rotation.x=-Math.PI/2;floor.position.set(cx,0.06,cz);floor.receiveShadow=true;g.add(floor);
+ const wall=(ww,dd,x,z)=>{const m=box(ww,H,dd,wallCol,x,H/2,z,g);addCollider(x,z,ww,dd);return m;};
+ wall(w,t,cx,cz-d/2);                       // back
+ wall(t,d,cx-w/2,cz);wall(t,d,cx+w/2,cz);   // sides
+ const seg=(w-3.8)/2;
+ const f1=wall(seg,t,cx-1.9-seg/2,cz+d/2),f2=wall(seg,t,cx+1.9+seg/2,cz+d/2);
+ const lintel=box(3.8,H-3.4,t,wallCol,cx,3.4+(H-3.4)/2,cz+d/2,g);
+ const front=new THREE.Group();g.add(front);
+ // move front pieces into front group for dollhouse hide (keep world transform: group at origin)
+ [f1,f2,lintel].forEach(m=>front.attach(m));
+ front.traverse(o=>o.userData.noCull=true);
+ // door frame + step + mat
+ box(4.2,0.18,1.6,accent,cx,0.12,cz+d/2+0.6,g,false);
+ box(0.28,3.4,0.6,accent,cx-1.95,1.7,cz+d/2,g,false);
+ box(0.28,3.4,0.6,accent,cx+1.95,1.7,cz+d/2,g,false);
+ // glowing windows on front segments
+ const winMat=new THREE.MeshLambertMaterial({color:0xbfe9ff,emissive:0x7fd4ff,emissiveIntensity:0.75});
+ for(const wx of[-w/2+3.2,-w/2+6.4,w/2-6.4,w/2-3.2]){
+  const win=new THREE.Mesh(new THREE.PlaneGeometry(2.4,2.2),winMat);
+  win.position.set(cx+wx,3.4,cz+d/2+0.26);g.add(win);}
+ // roof group (hidden when player inside)
+ const roof=new THREE.Group();g.add(roof);roof.traverse(o=>o.userData.noCull=true);
+ const slab=box(w+1.2,0.55,d+1.2,accent,cx,H+0.28,cz,roof);
+ box(w*0.4,1.1,d*0.35,0x9aa0a6,cx+w*0.22,H+1.1,cz-d*0.15,roof);
+ roof.traverse(o=>o.userData.noCull=true);
+ sign(signText,Math.min(w-2,17),3.1,cx,H-0.9,cz+d/2+0.55,signBg);
+ bdFlag(cx-w/2-2.2,cz+d/2+2.4,8);
+ return {group:g,roof,front,door:{x:cx,z:cz+d/2}};
+}
+// --- 💻 Cyber Cafe interior ---
+const cafeB=interiorBuilding(CAFE.x,CAFE.z,23,16,0xe8f0ee,0x0e7a63,'💻 সাইবার ক্যাফে · CYBER CAFE','#064e3b');
+cafeRoof=cafeB.roof;cafeFront=cafeB.front;
+{ // desks + computers (2 rows x 4)
+ for(let r=0;r<2;r++)for(let i=0;i<4;i++){
+  const dx=CAFE.x-7.5+i*5,dz=CAFE.z-3.4+r*6.4;
+  box(3.4,0.18,1.5,0x6b4a26,dx,0.95,dz,scene,false);
+  box(3.2,0.85,0.14,0x4e342e,dx,0.45,dz-0.62,scene,false);
+  addCollider(dx,dz,3.5,1.6);
+  box(1.5,0.95,0.1,0x14181c,dx,1.62,dz-0.32,scene,false); // monitor
+  const scrMat=new THREE.MeshLambertMaterial({color:0x0a2e1f,emissive:0x00e676,emissiveIntensity:0.85});
+  const scr=new THREE.Mesh(new THREE.PlaneGeometry(1.34,0.8),scrMat);
+  scr.position.set(dx,1.62,dz-0.26);scene.add(scr);cafeBlink.push(scrMat);
+  box(1.15,0.07,0.42,0x263238,dx,1.07,dz+0.28,scene,false); // keyboard
+  const chair=new THREE.Mesh(new THREE.CylinderGeometry(0.42,0.42,0.14,12),stdMat(0x1565c0));
+  chair.position.set(dx,0.62,dz+1.25);scene.add(chair);
+  const post=new THREE.Mesh(new THREE.CylinderGeometry(0.07,0.07,0.6,7),stdMat(0x37474f));
+  post.position.set(dx,0.3,dz+1.25);scene.add(post);}
+ // server rack with blinking lights (back-left corner)
+ box(2.2,4.6,1.1,0x1c242c,CAFE.x-9.6,2.3,CAFE.z-6.6);
+ addCollider(CAFE.x-9.6,CAFE.z-6.6,2.4,1.3);
+ for(let i=0;i<7;i++){const lm=new THREE.MeshLambertMaterial({color:0x111111,emissive:i%2?0xffc400:0x00e676,emissiveIntensity:1});
+  const dot=new THREE.Mesh(new THREE.SphereGeometry(0.09,7,6),lm);
+  dot.position.set(CAFE.x-10.2+(i%3)*0.55,0.9+Math.floor(i/3)*1.3,CAFE.z-6.0);scene.add(dot);cafeBlink.push(lm);}
+ // whiteboard + posters inside
+ sign('🛡️ সাইবার সিকিউরিটি ক্লাস',10,2.4,CAFE.x,4.3,CAFE.z-7.55,'#0d47a1');
+ sign('🔐 শক্ত পাসওয়ার্ড + 2FA',7.5,1.9,CAFE.x-11.15,3.6,CAFE.z,'#6a1b9a','#fff',Math.PI/2);
+ sign('🎣 ফিশিং থেকে সাবধান!',7.5,1.9,CAFE.x+11.15,3.6,CAFE.z,'#b71c1c','#fff',-Math.PI/2);
+ cafeLight=new THREE.PointLight(0xcfffe8,0,30,1.4);cafeLight.position.set(CAFE.x,5.4,CAFE.z);scene.add(cafeLight);
+}
+// --- 🎧 Night Club interior (family-friendly: music, dance, juice) ---
+const clubB=interiorBuilding(CLUB.x,CLUB.z,23,16,0x2a2140,0x6a1b9a,'🎧 নাইট ক্লাব · NIGHT CLUB','#4a148c');
+clubRoof=clubB.roof;clubFront=clubB.front;
+{ // stage + DJ booth at back
+ box(13,0.7,4.4,0x1c1430,CLUB.x,0.35,CLUB.z-5.4);
+ addCollider(CLUB.x,CLUB.z-5.4,13,4.4);
+ box(4.6,1.25,1.5,0x120c22,CLUB.x,1.3,CLUB.z-5.2,scene,false);
+ const djScr=new THREE.MeshLambertMaterial({color:0x1a0533,emissive:0xe040fb,emissiveIntensity:1});
+ const djPanel=new THREE.Mesh(new THREE.PlaneGeometry(4.2,0.8),djScr);
+ djPanel.position.set(CLUB.x,1.45,CLUB.z-4.42);scene.add(djPanel);clubTiles.push(djScr);
+ for(const sx of[-7.6,7.6]){box(1.7,3.6,1.5,0x14101f,CLUB.x+sx,1.8,CLUB.z-6.2);
+  addCollider(CLUB.x+sx,CLUB.z-6.2,1.9,1.7);
+  for(let i=0;i<3;i++){const cone=new THREE.Mesh(new THREE.CylinderGeometry(0.52-i*0.11,0.62-i*0.11,0.18,14),stdMat(0x37474f));
+   cone.rotation.x=Math.PI/2;cone.position.set(CLUB.x+sx,0.95+i*1.15,CLUB.z-5.4);scene.add(cone);}}
+ // dance floor tiles
+ const tileCols=[0xe040fb,0x00e5ff,0xffea00,0x76ff03,0xff6d00,0x2979ff];
+ for(let ix=0;ix<5;ix++)for(let iz=0;iz<4;iz++){
+  const tm=new THREE.MeshLambertMaterial({color:0x1a1a2e,emissive:tileCols[(ix+iz)%6],emissiveIntensity:0.55});
+  const tile=new THREE.Mesh(new THREE.PlaneGeometry(2.55,2.55),tm);
+  tile.rotation.x=-Math.PI/2;tile.position.set(CLUB.x-5.6+ix*2.8,0.1,CLUB.z-1.2+iz*2.8);
+  tile.userData.noCull=true;scene.add(tile);clubTiles.push(tm);}
+ // disco ball
+ discoBall=new THREE.Mesh(new THREE.SphereGeometry(0.95,18,14),
+  new THREE.MeshLambertMaterial({color:0xdfe6ee,emissive:0x8e9eab,emissiveIntensity:0.55}));
+ discoBall.position.set(CLUB.x,5.1,CLUB.z+1);discoBall.userData.noCull=true;scene.add(discoBall);
+ const rod=new THREE.Mesh(new THREE.CylinderGeometry(0.045,0.045,1.2,6),stdMat(0x9aa0a6));
+ rod.position.set(CLUB.x,6.0,CLUB.z+1);scene.add(rod);
+ // neon strips on side walls
+ for(const sx of[-11.15,11.15])for(let i=0;i<3;i++){
+  const nm=new THREE.MeshLambertMaterial({color:0x110011,emissive:tileCols[i*2],emissiveIntensity:1.1});
+  const strip=box(0.12,0.22,13,0x222222,CLUB.x+sx,4.9-i*0.85,CLUB.z,scene,false);
+  strip.material=nm;clubTiles.push(nm);}
+ // juice bar (right side) + tables
+ box(1.7,1.25,9,0x4a148c,CLUB.x+9.9,0.62,CLUB.z+1.5);
+ addCollider(CLUB.x+9.9,CLUB.z+1.5,1.9,9.2);
+ sign('🧃 জুস বার',5.5,1.5,CLUB.x+10.9,3.4,CLUB.z+1.5,'#00695c','#fff',-Math.PI/2);
+ for(let i=0;i<5;i++){const cup=new THREE.Mesh(new THREE.CylinderGeometry(0.16,0.12,0.4,9),
+   stdMat(pick([0xff7043,0xffc400,0x66bb6a,0xe91e63])));
+  cup.position.set(CLUB.x+9.9,1.45,CLUB.z-2.2+i*1.7);scene.add(cup);}
+ for(const tp of[[-9,4.6],[-9,0.4],[8.6,6.2]]){
+  const top=new THREE.Mesh(new THREE.CylinderGeometry(1.05,1.05,0.14,16),stdMat(0xf5f0e6));
+  top.position.set(CLUB.x+tp[0],1.02,CLUB.z+tp[1]);scene.add(top);
+  const leg=new THREE.Mesh(new THREE.CylinderGeometry(0.09,0.09,1,7),stdMat(0x37474f));
+  leg.position.set(CLUB.x+tp[0],0.5,CLUB.z+tp[1]);scene.add(leg);
+  addCollider(CLUB.x+tp[0],CLUB.z+tp[1],1.6,1.6);}
+ sign('💃 ড্যান্স ফ্লোর',8,2,CLUB.x,4.6,CLUB.z-7.55,'#880e4f');
+ clubLight=new THREE.PointLight(0xe040fb,0,34,1.3);clubLight.position.set(CLUB.x,5.2,CLUB.z+1);scene.add(clubLight);
+}
+// --- people: teacher, DJ, dancers, mafia, friend ---
+function addNPC3(d){const mesh=makePerson(d.shirt,d.pants,0xc98a5a,d.opts||{});
+ mesh.add(nameSprite(d.name));
+ const n={...d,mesh,idx:npcs.length,wp:0,pos:new THREE.Vector3(d.pts[0][0],0,d.pts[0][1]),phase:rnd()*6,pause:0,talked:false};
+ npcs.push(n);return n;}
+addNPC3({name:'সাইবার শিক্ষক স্যার',shirt:0x0d47a1,pants:0x263238,
+ pts:[[CAFE.x+6.5,CAFE.z-5.6],[CAFE.x+9,CAFE.z-5.6]],
+ line:'স্বাগতম সাইবার ক্যাফেতে! কম্পিউটারে E চাপলে পাসওয়ার্ড, ফিশিং, 2FA শিখতে পারবে — কুইজে জিতলে কয়েন আর XP! 💻🛡️'});
+addNPC3({name:'ছাত্রী রিমা',shirt:0x26a69a,pants:0x37474f,opts:{hair:'long'},
+ pts:[[CAFE.x-5,CAFE.z+1.2],[CAFE.x-5,CAFE.z+4.6]],
+ line:'আমি এখানে সাইবার সিকিউরিটি শিখি। অচেনা লিংকে ক্লিক করি না! 🔐'});
+addNPC3({name:'DJ রকি',shirt:0x212121,pants:0x4a148c,
+ pts:[[CLUB.x,CLUB.z-6.3],[CLUB.x+1.6,CLUB.z-6.3]],
+ line:'ইয়ো! ড্যান্স ফ্লোরে E চাপলেই নাচের মিনি-গেম — ঠিক বিটে মারো, কয়েন জেতো! 🎧💃'});
+const dancerDefs=[
+ ['নাচুনে মিতা',0xe91e63,0xffc400,-3.4,0.6],['নাচুনে সাকিব',0x2979ff,0x212121,3.2,1.8],
+ ['নাচুনে তানিয়া',0xffc400,0xd81b60,-1.2,4.4],['নাচুনে আরমান',0x00c853,0x263238,2.2,5.6]];
+for(const dd of dancerDefs){
+ const n=addNPC3({name:dd[0],shirt:dd[1],pants:dd[2],
+  pts:[[CLUB.x+dd[3],CLUB.z+dd[4]],[CLUB.x+dd[3]+1.4,CLUB.z+dd[4]+1.2]],
+  line:'গানটা দারুণ! নাচতে নাচতে মন ভালো হয়ে যায়! 🎵'});
+ clubDancers.push(n);}
+// mafia warehouse + boss + guards + black car
+{box(20,8,14,0x4a4238,MAFIA.x,4,MAFIA.z);box(21.2,0.8,15.2,0x2b2620,MAFIA.x,8.4,MAFIA.z);
+ addCollider(MAFIA.x,MAFIA.z,20.5,14.5);
+ box(5,4.6,0.25,0x1c1c1c,MAFIA.x,2.3,MAFIA.z+7.1,scene,false);
+ sign('📦 গুদামঘর',11,2.7,MAFIA.x,6.6,MAFIA.z+7.3,'#37474f');
+ for(const cp of[[-13,5],[-13,8.6],[13,6]]){box(2.2,2.2,2.2,0xa8763e,MAFIA.x+cp[0],1.1,MAFIA.z+cp[1]);
+  addCollider(MAFIA.x+cp[0],MAFIA.z+cp[1],2.4,2.4);}}
+addNPC3({name:'মাফিয়া ডন কালা',shirt:0x14181c,pants:0x14181c,
+ pts:[[MAFIA.x-3,MAFIA.z+10.5],[MAFIA.x+3,MAFIA.z+10.5]],
+ line:'শোনো ছেলে… আমার প্যাকেজটা গাড়িতে করে হাটে পৌঁছে দিলে মোটা কয়েন পাবে। পুলিশকে এড়িয়ে যেও! 🕶️'});
+addNPC3({name:'ডনের গার্ড',shirt:0x263238,pants:0x14181c,
+ pts:[[MAFIA.x-8,MAFIA.z+9],[MAFIA.x-8,MAFIA.z+12]],
+ line:'বসের কাজ ঠিকমতো করো, ঝামেলা হবে না। 🕶️'});
+addNPC3({name:'সেনা মেডিক',shirt:0xffffff,pants:0x33691e,
+ pts:[[-88,84],[-82,84]],
+ line:'আহত সৈনিককে হেলিকপ্টারে হাসপাতালে নিতে হবে — তুমি ওড়াতে পারো তো? 🚁🏥'});
+const mafiaCar={mesh:makeCar(0x14181c),pos:new THREE.Vector3(MAFIA.x+11,0,MAFIA.z+11),yaw:Math.PI,speed:0,
+ type:'car',label:'🖤 কালো গাড়ি',maxSpeed:34,maxRev:12,accel:18,steer:1.6,radius:1.5};
+mafiaCar.mesh.position.copy(mafiaCar.pos);mafiaCar.mesh.rotation.y=mafiaCar.yaw;vehicles.push(mafiaCar);
+// friend companion: রাফি
+const friend={mesh:makePerson(0xff7043,0x1c3d6e),pos:new THREE.Vector3(23,0,71),phase:0,following:false,lineIdx:0};
+friend.mesh.add(nameSprite('বন্ধু রাফি 🧡'));friend.mesh.position.copy(friend.pos);
+const friendLines=['দোস্ত! চল একসাথে ঘুরি, মিশন করি! 🧡','সাইবার ক্যাফেতে গিয়ে হ্যাকিং শিখবো নাকি? মানে, নিরাপত্তা শিখবো! 💻',
+ 'নাইট ক্লাবে নাচতে যাবি? নীলাকেও নিস! 🎧','তুই গাড়ি চালা, আমি পাশে বসে গান গাই! 🚗🎵',
+ 'মাফিয়ার কাজে সাবধান, পুলিশ পেছনে লাগতে পারে! 🕶️','তুই আমার সেরা বন্ধু। সব মিশনে পাশে আছি! 🤝'];
+
 // ---------- weather particles ----------
 const MAXP=1600;
 const pGeo=new THREE.BufferGeometry();
@@ -1380,7 +1549,7 @@ load();
 try{if(!localStorage.getItem('cth3d')&&IS_MOBILE)S.quality='low';}catch(e){if(IS_MOBILE)S.quality='low';}
 if(params.get('at')){const a=params.get('at').split(',').map(Number);
  if(a.length===2&&a.every(isFinite)){player.pos.x=clamp(a[0],-WORLD.x,WORLD.x);player.pos.z=clamp(a[1],-WORLD.z,WORLD.z);}}
-if(params.get('mission'))S.mission=clamp(parseInt(params.get('mission'))||0,0,14);
+if(params.get('mission'))S.mission=clamp(parseInt(params.get('mission'))||0,0,22);
 
 // ---------- audio (WebAudio, no files) ----------
 let AC=null;
@@ -1425,18 +1594,29 @@ const MISSIONS=[
   target:()=>gf.following?{x:18,z:66}:{x:gf.pos.x,z:gf.pos.z}},
  {text:()=>`হেলিকপ্টার উড়িয়ে হাটের উপরে যাও 🚁 (বিমান ঘাঁটি দক্ষিণ-পশ্চিমে, Space=উপরে)`,goal:1,reward:110,reach:16,need:'heli',target:()=>({x:HAAT.x,z:HAAT.z})},
  {text:()=>`ফাইটার জেট উড়িয়ে ঢাকার গেটের উপরে যাও ✈️ (রানওয়ে থেকে গতি তুলে Space)`,goal:1,reward:140,reach:18,need:'jet',target:()=>({x:0,z:-45})},
+ {text:()=>`সাইবার ক্যাফেতে গিয়ে ১টা সাইবার পাঠের কুইজ শেষ করো 💻 (শহরে, ভেতরে ঢুকে কম্পিউটারে E)`,goal:1,reward:90,target:()=>({x:CAFE.x,z:CAFE.z+9})},
+ {text:()=>`নাইট ক্লাবের ড্যান্স ফ্লোরে নাচো 🎧💃 (ভেতরে ঢুকে E চাপো)`,goal:1,reward:90,target:()=>({x:CLUB.x,z:CLUB.z+9})},
+ {text:()=>`মাফিয়া ডনের প্যাকেজ কালো গাড়িতে হাটে পৌঁছাও 🕶️ (গুদামঘরের পাশে গাড়ি, F চাপো)`,goal:1,reward:130,reach:14,need:'car',target:()=>({x:HAAT.x,z:HAAT.z})},
+ {text:()=>`পুলিশ পেছনে! হাটে পালিয়ে যাও 👮🏃`,goal:1,reward:120,reach:14,target:()=>({x:HAAT.x,z:HAAT.z})},
+ {text:()=>`সেনা শুটিং রেঞ্জে ৩টা টার্গেট মারো 🪖🎯 (${S.prog}/৩) Q = অস্ত্র, X = ফায়ার`,goal:3,reward:120,target:()=>({x:-104,z:80})},
+ {text:()=>`হেলিকপ্টারে আহত সৈনিককে হাসপাতালে পৌঁছাও 🚁🏥`,goal:1,reward:160,reach:15,need:'heli',target:()=>({x:-52,z:-88})},
+ {text:()=>`বন্ধু রাফি আর নীলাকে নিয়ে নাইট ক্লাবে যাও 🧡💚🎧`,goal:1,reward:130,reach:10,needGF:true,needFriend:true,target:()=>({x:CLUB.x,z:CLUB.z+4})},
+ {text:()=>`সাইবার মাস্টার হও: আরও ২টা পাঠের কুইজ শেষ করো 🛡️ (${S.prog}/২)`,goal:2,reward:180,target:()=>({x:CAFE.x,z:CAFE.z+9})},
  {text:()=>`সব মিশন শেষ! কাজ করে কয়েন আয় করো, মুক্তভাবে ঘোরো 🎉`,goal:9999,reward:0,target:()=>null},
 ];
-const TOTAL_MISSIONS=14;
+const TOTAL_MISSIONS=22;
 function missionTarget(){if(job)return job.target;const m=MISSIONS[Math.min(S.mission,MISSIONS.length-1)];return m.target();}
 function completeMission(){const m=MISSIONS[S.mission];if(!m||S.mission>=TOTAL_MISSIONS)return;
  S.coins+=m.reward;sWin();toast(`🎉 মিশন শেষ! +${m.reward} কয়েন`);speakBN('মিশন শেষ! অভিনন্দন!');
  if(S.mission===1)toast('📦 রহিম চাচা তোমাকে একটা প্যাকেজ দিলেন — বাজারে পৌঁছে দাও!',4200);
- if(S.mission===TOTAL_MISSIONS-1)toast('🏆 সব ১৪টা মিশন শেষ! তুমি এখন এলাকার হিরো!',5200);speakBN('সব মিশন শেষ! তুমি এখন এলাকার হিরো!');
+ if(S.mission===TOTAL_MISSIONS-1)toast('🏆 সব ২২টা মিশন শেষ! তুমি এখন এলাকার হিরো PRO!',5200);speakBN('সব মিশন শেষ! তুমি এখন এলাকার হিরো!');
  S.mission++;S.prog=0;npcs.forEach(n=>n.talked=false);save();updateHUD();}
 function addProg(n=1){S.prog+=n;const m=MISSIONS[S.mission];
  if(m&&S.prog>=m.goal)completeMission();else updateHUD();}
-function locName(x,z){ if(Math.hypot(x-HAAT.x,z-HAAT.z)<27)return'🧺 গ্রামের হাট';
+function locName(x,z){ if(Math.hypot(x-CAFE.x,z-CAFE.z)<15)return'💻 সাইবার ক্যাফে';
+ if(Math.hypot(x-CLUB.x,z-CLUB.z)<15)return'🎧 নাইট ক্লাব';
+ if(Math.hypot(x-MAFIA.x,z-MAFIA.z)<17)return'📦 গুদামঘর এলাকা';
+ if(Math.hypot(x-HAAT.x,z-HAAT.z)<27)return'🧺 গ্রামের হাট';
  if(Math.hypot(x-CRICKET.x,z-CRICKET.z)<26)return'🏏 ক্রিকেট মাঠ';
  if(x<-58&&z>78)return'✈️ সেনা বিমান ঘাঁটি';
  if(z>96)return Math.abs(x-STATION.x)<30?'🚉 রেলস্টেশন':'🛤️ রেললাইন';
@@ -2156,6 +2336,9 @@ drawMinimap=function(t){
  for(const rz of[55,-45,152,-152]){mm.beginPath();mm.moveTo(X(-236),Z(rz));mm.lineTo(X(236),Z(rz));mm.stroke();}
  mm.fillStyle='#ffc400';mm.fillRect(X(MARKET.x)-3,Z(MARKET.z)-3,6,6);
  mm.fillStyle='#ab47bc';mm.fillRect(X(MALL.x)-5,Z(MALL.z)-3,10,6);
+ mm.fillStyle='#00e676';mm.fillRect(X(CAFE.x)-4,Z(CAFE.z)-4,8,8);
+ mm.fillStyle='#e040fb';mm.beginPath();mm.arc(X(CLUB.x),Z(CLUB.z),5,0,7);mm.fill();
+ mm.fillStyle='#ff7043';mm.beginPath();mm.arc(X(friend.pos.x),Z(friend.pos.z),3.5,0,7);mm.fill();
  mm.strokeStyle='#5d4037';mm.lineWidth=3;mm.beginPath();mm.moveTo(0,Z(112));mm.lineTo(w,Z(112));mm.stroke();
  mm.fillStyle='#fb8c00';mm.beginPath();mm.arc(X(HAAT.x),Z(HAAT.z),5,0,7);mm.fill();
  mm.fillStyle='#00a86b';mm.beginPath();mm.arc(X(CRICKET.x),Z(CRICKET.z),5,0,7);mm.fill();
@@ -2175,13 +2358,219 @@ drawMinimap=function(t){
 };
 
 
+
+// ---------- 🚀 PACK 3 PRO: profile/XP/achievements, cyber lessons, dance, interiors ----------
+// extra saved state
+S.xp=S.xp||0;S.ach=S.ach||{};S.daily=S.daily||'';S.outfit=S.outfit||'green';
+S.cyberDone=S.cyberDone||{};S.ownedOutfits=S.ownedOutfits||{green:true};
+try{const d=JSON.parse(localStorage.getItem('cth3d')||'{}');
+ S.xp=d.xp||0;S.ach=d.ach||{};S.daily=d.daily||'';S.outfit=d.outfit||'green';
+ S.cyberDone=d.cyberDone||{};S.ownedOutfits=d.ownedOutfits||{green:true};}catch(e){}
+const _save0=save;
+save=function(){_save0();try{const d=JSON.parse(localStorage.getItem('cth3d')||'{}');
+ Object.assign(d,{xp:S.xp,ach:S.ach,daily:S.daily,outfit:S.outfit,cyberDone:S.cyberDone,ownedOutfits:S.ownedOutfits});
+ localStorage.setItem('cth3d',JSON.stringify(d));}catch(e){}};
+function levelOf(xp){return Math.floor(Math.sqrt(Math.max(0,xp)/100))+1;}
+const ACH=[
+ ['cyber1','💻 প্রথম সাইবার পাঠ',()=>Object.keys(S.cyberDone).length>=1],
+ ['cyberAll','🛡️ সাইবার মাস্টার (৬ পাঠ)',()=>Object.keys(S.cyberDone).length>=6],
+ ['dance','💃 ড্যান্স স্টার',()=>!!S.ach._dance],
+ ['mafia','🕶️ মাফিয়া মিশন শেষ',()=>S.mission>16],
+ ['army','🪖 সেনা মিশন শেষ',()=>S.mission>19],
+ ['level5','⭐ লেভেল ৫',()=>levelOf(S.xp)>=5],
+ ['rich','🪙 ৫০০ কয়েন',()=>S.coins>=500],
+ ['explorer','🏙️ ক্যাফে + ক্লাব ঘোরা',()=>!!(S.ach._cafe&&S.ach._club)],
+ ['hero','🏆 সব ২২ মিশন শেষ',()=>S.mission>=TOTAL_MISSIONS]];
+function checkAch(){for(const a of ACH){if(!S.ach[a[0]]&&a[2]()){S.ach[a[0]]=true;
+  S.coins+=40;toast(`🏅 অ্যাচিভমেন্ট: ${a[1]} (+৪০ কয়েন)`,4200);sWin();speakBN('অ্যাচিভমেন্ট পেয়েছো! '+a[1].replace(/[^\u0980-\u09FF ]/g,''));}}
+ save();updateHUD();}
+function gainXP(n){const before=levelOf(S.xp);S.xp+=n;const after=levelOf(S.xp);
+ if(after>before){S.coins+=after*20;toast(`⭐ লেভেল আপ! এখন লেভেল ${after} (+${after*20} কয়েন)`,4600);
+  sWin();speakBN('অভিনন্দন! তুমি এখন লেভেল '+after);}
+ checkAch();}
+const _earn0=earnCoins;
+earnCoins=function(n,msg){_earn0(n,msg);gainXP(Math.max(2,Math.round(n/2)));};
+const _complete0=completeMission;
+completeMission=function(){const was=S.mission;_complete0();
+ if(S.mission>was){gainXP(50);checkAch();}};
+const _hit0=hitTarget;
+hitTarget=function(t,byRocket){const wasAlive=t&&t.alive;_hit0(t,byRocket);
+ if(wasAlive&&!t.alive){gainXP(8);if(S.mission===18)addProg();}};
+const _hud0=updateHUD;
+updateHUD=function(){_hud0();const lv=levelOf(S.xp);
+ const el=$('levelHud');if(el)el.textContent=`⭐ লেভেল ${lv} · XP ${S.xp}`;};
+// outfits
+const OUTFITS=[['green','🟢 সবুজ জ্যাকেট',0x00a86b,0],['red','🔴 লাল হিরো',0xd81f36,80],
+ ['blue','🔵 নীল রেসার',0x1565c0,80],['purple','🟣 বেগুনি স্টার',0x8e24aa,120],
+ ['gold','🟡 সোনালি কিং',0xffb300,200],['black','⚫ কালো মাফিয়া',0x212121,150]];
+function applyOutfit(id){const o=OUTFITS.find(x=>x[0]===id)||OUTFITS[0];S.outfit=o[0];
+ const m=new THREE.MeshLambertMaterial({color:o[2]});
+ playerMesh.userData.body.material=m;
+ playerMesh.userData.armL.children[0].material=m;
+ playerMesh.userData.armR.children[0].material=m;}
+applyOutfit(S.outfit);
+// profile overlay
+function renderProfile(){const lv=levelOf(S.xp);
+ const cur=(lv-1)*(lv-1)*100,next=lv*lv*100;
+ $('profBody').innerHTML=
+  `<p>⭐ <b>লেভেল ${lv}</b> · XP ${S.xp} (পরের লেভেল: ${next} XP)</p>
+   <div class="bar" style="width:100%"><i style="width:${clamp((S.xp-cur)/(next-cur)*100,0,100)}%;background:linear-gradient(90deg,#ffc400,#ff7a00)"></i></div>
+   <p>🪙 কয়েন: <b>${S.coins}</b> · 🎯 মিশন: ${Math.min(S.mission,TOTAL_MISSIONS)}/${TOTAL_MISSIONS} · 💻 সাইবার পাঠ: ${Object.keys(S.cyberDone).length}/৬</p>
+   <h3 style="margin:12px 0 6px">🏅 অ্যাচিভমেন্ট</h3>`+
+  ACH.map(a=>`<div class="shopItem"><span>${S.ach[a[0]]?'✅':'🔒'} ${a[1]}</span></div>`).join('')+
+  `<h3 style="margin:12px 0 6px">👕 পোশাকের দোকান</h3><div id="outfitList"></div>`;
+ const list=$('outfitList');
+ for(const o of OUTFITS){const d=document.createElement('div');d.className='shopItem';
+  d.innerHTML=`<span>${o[1]}</span>`;const b=document.createElement('button');
+  if(S.outfit===o[0]){b.textContent='✅ পরা আছে';b.disabled=true;}
+  else if(S.ownedOutfits[o[0]])b.textContent='পরো';
+  else b.textContent=`🪙 ${o[3]}`;
+  b.onclick=()=>{if(!S.ownedOutfits[o[0]]){if(S.coins<o[3]){toast('🪙 কয়েন কম! মিশন করে আয় করো');return;}
+    S.coins-=o[3];S.ownedOutfits[o[0]]=true;}
+   applyOutfit(o[0]);sCoin();toast(o[1]+' পরেছো! 😎');save();renderProfile();updateHUD();};
+  d.appendChild(b);list.appendChild(d);}
+ const today=new Date().toISOString().slice(0,10);
+ $('dailyBtn').disabled=S.daily===today;
+ $('dailyBtn').textContent=S.daily===today?'🎁 আজকের পুরস্কার নেওয়া হয়েছে':'🎁 দৈনিক পুরস্কার নাও (+১০০ কয়েন)';}
+$('btnProfile').onclick=()=>{renderProfile();showOv('profileOv');sClick();};
+$('dailyBtn').onclick=()=>{const today=new Date().toISOString().slice(0,10);
+ if(S.daily===today)return;S.daily=today;earnCoins(100,'🎁 দৈনিক পুরস্কার!');renderProfile();save();};
+// ---------- cyber lessons / quiz ----------
+const LESSONS=[
+ {id:'pass',icon:'🔐',title:'শক্ত পাসওয়ার্ড',teach:'লম্বা পাসওয়ার্ড ব্যবহার করো — বড়-ছোট অক্ষর, সংখ্যা আর চিহ্ন মিশিয়ে। একই পাসওয়ার্ড সব জায়গায় নয়!',
+  q:'কোন পাসওয়ার্ডটা সবচেয়ে শক্ত?',opts:['123456','আমারনাম2024','R!ver@2026#Dhaka9'],ans:2},
+ {id:'phish',icon:'🎣',title:'ফিশিং চেনা',teach:'“ফ্রি টাকা/পুরস্কার” লিংক, ভুল বানানের ওয়েবসাইট আর তাড়া দেওয়া মেসেজ = ফিশিং। লিংকে ক্লিকের আগে ঠিকানা যাচাই করো।',
+  q:'অচেনা নম্বর থেকে “বিকাশে ৫০০০ টাকা জিতেছো, লিংকে ক্লিক করো” এলে কী করবে?',opts:['তাড়াতাড়ি ক্লিক করবো','লিংক যাচাই করে অফিসিয়াল অ্যাপে দেখবো','OTP পাঠিয়ে দেবো'],ans:1},
+ {id:'2fa',icon:'📱',title:'2FA (দুই ধাপ যাচাই)',teach:'পাসওয়ার্ডের পর ফোনে আসা কোড/অ্যাপ দিয়ে দ্বিতীয় যাচাই চালু করলে অ্যাকাউন্ট অনেক নিরাপদ থাকে। OTP কাউকে দিও না!',
+  q:'OTP কোড কাকে দেওয়া যাবে?',opts:['ব্যাংকের ফোন করা লোককে','বন্ধুকে','কাউকেই না'],ans:2},
+ {id:'browse',icon:'🌐',title:'নিরাপদ ব্রাউজিং',teach:'https আছে কিনা দেখো, পাবলিক Wi-Fi-তে ব্যাংকিং নয়, অ্যাপ অফিসিয়াল স্টোর থেকে নামাও, আপডেট রাখো।',
+  q:'পাবলিক Wi-Fi-তে কোনটা নিরাপদ নয়?',opts:['খবর পড়া','ব্যাংক অ্যাপে লগইন','ভিডিও দেখা'],ans:1},
+ {id:'social',icon:'👤',title:'সোশ্যাল মিডিয়া নিরাপত্তা',teach:'প্রোফাইল প্রাইভেসি ঠিক রাখো, অচেনা ফ্রেন্ড রিকোয়েস্ট সাবধানে, লোকেশন/ব্যক্তিগত তথ্য সবার জন্য খোলা রেখো না।',
+  q:'অচেনা কেউ ভিডিও কল/ছবি চাইলে?',opts:['পাঠিয়ে দেবো','ব্লক/রিপোর্ট করবো','নিজের ঠিকানা দেবো'],ans:1},
+ {id:'ethics',icon:'🛡️',title:'এথিক্যাল হ্যাকিং (প্রতিরক্ষা)',teach:'এথিক্যাল হ্যাকার অনুমতি নিয়ে দুর্বলতা খুঁজে ঠিক করতে সাহায্য করে। অনুমতি ছাড়া অন্যের অ্যাকাউন্টে ঢোকা অপরাধ!',
+  q:'এথিক্যাল হ্যাকিং মানে কী?',opts:['অন্যের ফেসবুক হ্যাক করা','অনুমতি নিয়ে নিরাপত্তা পরীক্ষা করে ঠিক করা','পাসওয়ার্ড চুরি করা'],ans:1}];
+function openLessons(){$('quizTitle').textContent='💻 সাইবার ক্যাফে — পাঠ বেছে নাও';
+ $('quizBody').innerHTML='<p>প্রতিটা পাঠে শিখে কুইজ দাও। সঠিক উত্তরে 🪙 ৩০ কয়েন + XP!</p>';
+ const list=document.createElement('div');
+ for(const L of LESSONS){const d=document.createElement('div');d.className='shopItem';
+  d.innerHTML=`<span>${L.icon} ${L.title} ${S.cyberDone[L.id]?'✅':''}</span>`;
+  const b=document.createElement('button');b.textContent=S.cyberDone[L.id]?'আবার পড়ো':'শেখো ▶️';
+  b.onclick=()=>openLesson(L);d.appendChild(b);list.appendChild(d);}
+ $('quizBody').appendChild(list);showOv('quizOv');}
+function openLesson(L){$('quizTitle').textContent=L.icon+' '+L.title;
+ $('quizBody').innerHTML=`<p>${L.teach}</p><p style="margin-top:10px"><b>❓ ${L.q}</b></p>`;
+ const box=document.createElement('div');
+ L.opts.forEach((op,i)=>{const b=document.createElement('button');
+  b.textContent=op;b.style.cssText='display:block;width:100%;text-align:left;margin:7px 0;border-radius:14px';
+  b.onclick=()=>{if(i===L.ans){const first=!S.cyberDone[L.id];S.cyberDone[L.id]=true;
+     $('quizOv').style.display='none';
+     earnCoins(first?30:10,first?'🎓 পাঠ শেষ! সঠিক উত্তর!':'✅ সঠিক উত্তর!');
+     speakBN('সঠিক উত্তর! খুব ভালো শিখেছো।');checkAch();save();
+     if(S.mission===14||S.mission===21)addProg();}
+    else{toast('❌ ভুল উত্তর — পাঠটা আবার পড়ে চেষ্টা করো');beep(220,0.2,'square',0.12);}};
+  box.appendChild(b);});
+ const back=document.createElement('button');back.textContent='⬅️ পাঠের তালিকা';
+ back.onclick=openLessons;box.appendChild(back);
+ $('quizBody').appendChild(box);showOv('quizOv');speakBN(L.title+'. '+L.teach);}
+// ---------- dance mini-game ----------
+let dancePartyT=0;
+function playDance(){
+ startTiming('🎧 ড্যান্স ফ্লোর','বিট আসছে… সবুজ জায়গায় মার্কার এলে ঠিক তালে নাচো!',0.3,1.15,hit=>{
+  if(hit){dancePartyT=6;S.ach._dance=true;
+   earnCoins(25,'💃 দারুণ নাচ! সবাই হাততালি দিচ্ছে!');
+   speakBN('দারুণ নাচ! তুমি ড্যান্স স্টার!');
+   if(S.mission===15)addProg();checkAch();}
+  else toast('🎵 বিট মিস! আবার নাচো');});}
+// ---------- interact hook ----------
+const _interact0=interact;
+interact=function(){if(!S.started||S.paused||S.inCar||miniActive)return;
+ const px=player.pos.x,pz=player.pos.z;
+ const near=(x,z,r)=>Math.hypot(x-px,z-pz)<r;
+ if(near(friend.pos.x,friend.pos.z,4.4)){
+  const line=friendLines[friend.lineIdx%friendLines.length];friend.lineIdx++;
+  friend.following=true;
+  $('dlgName').textContent='🧡 বন্ধু রাফি';$('dlgText').textContent=line;
+  $('dialog').style.display='block';sClick();speakBN(line,0.9);
+  friend.mesh.rotation.y=Math.atan2(px-friend.pos.x,pz-friend.pos.z);return;}
+ if(insideRect(CAFE.x,CAFE.z,23,16)){openLessons();return;}
+ if(insideRect(CLUB.x,CLUB.z,23,16)&&near(CLUB.x+9.9,CLUB.z+1.5,4.5)){ // juice bar
+  if(S.coins>=8){S.coins-=8;S.en=100;S.hp=clamp(S.hp+15,0,100);
+   toast('🧃 জুস খেয়েছো! শক্তি পুরো!');sCoin();updateHUD();save();}
+  else toast('🪙 জুসের দাম ৮ কয়েন — কয়েন কম!');return;}
+ if(insideRect(CLUB.x,CLUB.z,23,16)){playDance();return;}
+ _interact0();};
+// door / interior prompt element
+const doorPrompt=document.createElement('div');doorPrompt.id='doorPrompt';
+doorPrompt.style.cssText='position:fixed;left:50%;bottom:210px;transform:translateX(-50%);z-index:9;background:rgba(7,26,37,.92);border:1px solid rgba(174,243,197,.7);padding:10px 18px;border-radius:99px;font-weight:800;display:none;max-width:94vw;text-align:center';
+document.body.appendChild(doorPrompt);
+let insideCafe=false,insideClub=false,clubBeatT=0,mafiaEscapeArmed=false;
+function insideRect(cx,cz,w,d){return Math.abs(player.pos.x-cx)<w/2&&Math.abs(player.pos.z-cz)<d/2;}
+function updatePack3(dt,active,focus){
+ insideCafe=!S.inCar&&insideRect(CAFE.x,CAFE.z,23,16);
+ insideClub=!S.inCar&&insideRect(CLUB.x,CLUB.z,23,16);
+ cafeRoof.visible=!insideCafe;cafeFront.visible=!insideCafe;
+ clubRoof.visible=!insideClub;clubFront.visible=!insideClub;
+ cafeLight.intensity=insideCafe?55:0;
+ clubLight.intensity=insideClub?70:0;
+ if(insideCafe&&!S.ach._cafe){S.ach._cafe=true;toast('💻 সাইবার ক্যাফেতে স্বাগতম! কম্পিউটারে E চাপো');checkAch();}
+ if(insideClub&&!S.ach._club){S.ach._club=true;toast('🎧 নাইট ক্লাবে স্বাগতম! ড্যান্স ফ্লোরে E চাপো');checkAch();}
+ // interior camera: closer + higher angle
+ if((insideCafe||insideClub)&&active){camDist=lerp(camDist,10.5,dt*3);camPitch=lerp(camPitch,0.62,dt*3);}
+ // cafe screens blink
+ const blink=0.65+Math.sin(elapsed*3.2)*0.35;
+ for(let i=0;i<cafeBlink.length;i++)cafeBlink[i].emissiveIntensity=blink+((i%3)*0.12);
+ // club lights + disco + dancers bounce
+ const hue=(elapsed*0.14)%1;
+ clubLight.color.setHSL(hue,0.9,0.62);
+ for(let i=0;i<clubTiles.length;i++)
+  clubTiles[i].emissiveIntensity=insideClub?0.75+Math.sin(elapsed*6+i*1.3)*0.55:0.4;
+ discoBall.rotation.y+=dt*(insideClub?2.4:0.4);
+ for(let i=0;i<clubDancers.length;i++){const n=clubDancers[i];
+  n.mesh.position.y=Math.abs(Math.sin(elapsed*5.2+i*1.7))*0.32;
+  n.mesh.rotation.y+=dt*1.6;}
+ // club music beat (WebAudio, only inside)
+ if(insideClub&&active&&S.sound){clubBeatT-=dt;
+  if(clubBeatT<=0){clubBeatT=0.46;beep(64,0.16,'sine',0.22,-24);
+   setTimeout(()=>beep(6200,0.04,'square',0.025),230);
+   if(Math.floor(elapsed*2.17)%4===0)beep(196,0.14,'triangle',0.09);}}
+ // dance party: GF + friend dance
+ if(dancePartyT>0){dancePartyT-=dt;
+  gf.mesh.rotation.y+=dt*4.2;gf.mesh.position.y=Math.abs(Math.sin(elapsed*7))*0.3;
+  friend.mesh.rotation.y-=dt*4.2;friend.mesh.position.y=Math.abs(Math.cos(elapsed*7))*0.3;}
+ // friend follows (other side of GF)
+ const f=friend;
+ if(f.following&&active&&!S.inCar){
+  const bx=player.pos.x-Math.sin(player.yaw)*2.6-Math.cos(player.yaw)*1.1;
+  const bz=player.pos.z-Math.cos(player.yaw)*2.6+Math.sin(player.yaw)*1.1;
+  const dx=bx-f.pos.x,dz=bz-f.pos.z,d=Math.hypot(dx,dz);
+  if(d>42){f.pos.x=bx;f.pos.z=bz;}
+  else if(d>0.7){const sp=Math.min(7.5,2.2+d*1.5);
+   f.pos.x+=dx/d*sp*dt;f.pos.z+=dz/d*sp*dt;f.phase+=dt*9.5;
+   f.mesh.rotation.y=Math.atan2(dx,dz);animateWalk(f.mesh,f.phase,0.95);}
+  else animateWalk(f.mesh,f.phase,0.1);
+ }else animateWalk(f.mesh,f.phase,0.1);
+ f.mesh.position.set(f.pos.x,dancePartyT>0?f.mesh.position.y:groundY(f.pos.x,f.pos.z),f.pos.z);
+ // mafia escape mission: police chase starts
+ if(S.mission===17&&active&&!mafiaEscapeArmed){mafiaEscapeArmed=true;
+  S.wanted=Math.max(S.wanted||0,2);police.cool=0;
+  toast('👮 পুলিশ পেছনে! হাটে পালিয়ে যাও!',4600);speakBN('পুলিশ পেছনে! হাটে পালিয়ে যাও!');updateHUD();}
+ if(S.mission!==17)mafiaEscapeArmed=false;
+ // door prompts
+ let prompt='';
+ if(active&&!S.inCar){
+  if(Math.hypot(player.pos.x-CAFE.x,player.pos.z-(CAFE.z+8))<6)prompt=insideCafe?'💻 কম্পিউটারে ✋ / E = সাইবার পাঠ':'💻 সাইবার ক্যাফে — দরজা দিয়ে ভেতরে ঢোকো';
+  else if(Math.hypot(player.pos.x-CLUB.x,player.pos.z-(CLUB.z+8))<6)prompt=insideClub?'🎧 ড্যান্স ফ্লোরে ✋ / E = নাচো · জুস বারে E = জুস':'🎧 নাইট ক্লাব — দরজা দিয়ে ভেতরে ঢোকো';
+  else if(Math.hypot(player.pos.x-friend.pos.x,player.pos.z-friend.pos.z)<5&&!friend.following)prompt='🧡 বন্ধু রাফি — ✋ / E = সাথে নাও';}
+ doorPrompt.textContent=prompt;doorPrompt.style.display=prompt?'block':'none';
+}
+
 // ---------- main loop ----------
 const clockT=new THREE.Clock();let elapsed=0,hudTimer=0,saveTimer=0,frameNo=0,dtSmooth=1/60,fpsEMA=60,fpsTimer=0,cullTimer=0;
 const cullables=[];
 {scene.updateMatrixWorld(true);const dyn=new Set();const roots=[playerMesh,gf.mesh,marker,heartMesh,...vehicles.map(v=>v.mesh),...npcs.map(n=>n.mesh),...traffic.map(t=>t.mesh),...bdMovers.map(m=>m.mesh),police.mesh,train.mesh,...coins.map(c=>c.mesh),...targets.map(t=>t.mesh),...clouds,...animals.map(a=>a.mesh),...birds.map(b=>b.mesh)];
  const isDyn=o=>{let a=o;while(a){if(roots.includes(a))return true;a=a.parent;}return false;};
  const wp=new THREE.Vector3();
- scene.traverse(o=>{if(o.isMesh&&!o.isInstancedMesh&&!isDyn(o)){o.geometry.computeBoundingSphere?.();const r=(o.geometry.boundingSphere?o.geometry.boundingSphere.radius:1)*Math.max(o.scale.x,o.scale.y,o.scale.z);
+ scene.traverse(o=>{if(o.isMesh&&!o.isInstancedMesh&&!isDyn(o)&&!o.userData.noCull){o.geometry.computeBoundingSphere?.();const r=(o.geometry.boundingSphere?o.geometry.boundingSphere.radius:1)*Math.max(o.scale.x,o.scale.y,o.scale.z);
   if(r<26){o.getWorldPosition(wp);cullables.push({o,x:wp.x,z:wp.z,r});}}});}
 function updateCulling(focus){const R=S.quality==='low'?118:S.quality==='medium'?155:210;
  for(const c of cullables){const dx=c.x-focus.x,dz=c.z-focus.z;c.o.visible=(dx*dx+dz*dz)<(R+c.r)*(R+c.r);}}
@@ -2291,6 +2680,7 @@ camera.position.set(player.pos.x,7.5,player.pos.z+14);camTarget.set(player.pos.x
    else{const cm=MISSIONS[S.mission];
     if(cm&&cm.reach&&dist<cm.reach){
      if(cm.needGF&&!gf.following){if(elapsed%4<dt)toast('💚 আগে নীলার সাথে কথা বলো');}
+     else if(cm.needFriend&&!friend.following){if(elapsed%4<dt)toast('🧡 আগে বন্ধু রাফিকে সাথে নাও (চায়ের দোকানের কাছে)');}
      else if(!cm.need||(S.inCar&&myCar.type===cm.need))completeMission();
      else if(elapsed%4<dt)toast('🚗 ঠিক যানবাহন নিয়ে আসতে হবে! মিশনের লেখা দেখো');}}
   }else{marker.visible=false;$('missionDist').textContent='';$('arrow').style.transform='';}
@@ -2363,7 +2753,7 @@ camera.position.set(player.pos.x,7.5,player.pos.z+14);camTarget.set(player.pos.x
    if(arr[i*3+1]<0){arr[i*3+1]=42;arr[i*3]=rr(-45,45);arr[i*3+2]=rr(-45,45);}}
   pGeo.attributes.position.needsUpdate=true;}
 
- updatePack(dt,active,focus);updatePack2(dt,active,focus);
+ updatePack(dt,active,focus);updatePack2(dt,active,focus);updatePack3(dt,active,focus);
  updateSky(active?dt:dt*0.25);
  updateLampPool(dt);
  // camera follow + orbit
@@ -2384,7 +2774,7 @@ camYaw=player.yaw+Math.PI;
 updateHUD();drawMinimap(0);
 window.__cth={S,player,renderer,scene,camera,get fps(){return fpsEMA},get drawCalls(){return renderer.info.render.calls},cullables,vehicles,gf,targets,police,train,MISSIONS,projectiles,
  get myCar(){return myCar},get job(){return job},
- setCamYaw:v=>{camYaw=v},toggleCar,interact,fireWeapon,setWeapon,cycleWeapon,startJob,completeMission,DIVISIONS,fastTravel,traffic,npcs,bdMovers,WORLD,addPin,clearPins,nearestEnterable,get pins(){return pins},get activePin(){return activePin},get crouch(){return crouchOn},setCrouch:v=>{crouchOn=v}};
+ setCamYaw:v=>{camYaw=v},toggleCar,interact,fireWeapon,setWeapon,cycleWeapon,startJob,completeMission,DIVISIONS,fastTravel,traffic,npcs,bdMovers,WORLD,addPin,clearPins,nearestEnterable,get pins(){return pins},get activePin(){return activePin},get crouch(){return crouchOn},setCrouch:v=>{crouchOn=v},friend,CAFE,CLUB,MAFIA,LESSONS,openLessons,openLesson,playDance,renderProfile,gainXP,levelOf,applyOutfit,get insideCafe(){return insideCafe},get insideClub(){return insideClub}};
 window.__cth3dLoaded=true;window.__cthLoad(100,'✅ তৈরি! খেলা শুরু করো');
 {const pb=$('playBtn');pb.disabled=false;pb.style.opacity='1';pb.textContent='▶️ খেলা শুরু করো';}
 if(params.get('auto')==='1')startGame();
