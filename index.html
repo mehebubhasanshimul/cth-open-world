@@ -86,6 +86,21 @@ body.lefty #btns{right:auto;left:calc(18px + env(safe-area-inset-left))}
  background:repeating-linear-gradient(90deg,#006a4e 0 46px,#f42a41 46px 92px,#fff 92px 100px);
  background-size:200% 100%;animation:flagSlide 3s linear infinite}
 @keyframes flagSlide{from{background-position:0 0}to{background-position:200% 0}}
+
+/* ===== PACK 6: cyber glassmorphism UI ===== */
+:root{--cy:#22d3ee;--bl:#2563eb;--panel:rgba(4,18,32,.78);--gold:#67e8f9}
+body .card{background:linear-gradient(145deg,rgba(8,30,52,.82),rgba(3,14,28,.78));border:1px solid rgba(34,211,238,.45);box-shadow:0 0 0 1px rgba(37,99,235,.25),0 10px 30px rgba(0,20,50,.55),0 0 22px rgba(34,211,238,.12)}
+body button{background:linear-gradient(135deg,#0891b2,#2563eb);border:1px solid rgba(103,232,249,.45)}
+body button:hover{filter:brightness(1.2)}
+body #menuBtns button{background:rgba(4,22,40,.88);border-color:rgba(34,211,238,.5)}
+body .overlay .box{background:radial-gradient(at 50% 0%,rgba(12,52,92,.97),rgba(3,14,28,.98) 78%);border:1px solid rgba(34,211,238,.5);box-shadow:0 20px 60px rgba(0,10,40,.7),0 0 34px rgba(34,211,238,.15)}
+body .overlay h1{background:linear-gradient(90deg,#a5f3fc,#22d3ee,#60a5fa);-webkit-background-clip:text;background-clip:text}
+body #playBtn{background:linear-gradient(135deg,#22d3ee,#2563eb);color:#eafcff}
+body #minimap{border-color:rgba(34,211,238,.65)}
+body #mapSearch{border-color:rgba(34,211,238,.55)}
+body .setRow input[type=range]{accent-color:#22d3ee}
+#diag{font-size:12px;line-height:1.7;background:rgba(34,211,238,.08);border:1px solid rgba(34,211,238,.35);border-radius:14px;padding:10px 14px;margin:10px 0}
+#mapInfo{font-weight:800;margin:8px 0}
 </style>
 </head><body>
 <canvas id="game"></canvas>
@@ -120,6 +135,7 @@ body.lefty #btns{right:auto;left:calc(18px + env(safe-area-inset-left))}
  <p class="small">🎮 WASD/তীর = চলা · Shift = দৌড় · Space = লাফ · E = কথা/কাজ · F = যানবাহন (গাড়ি/রিকশা/CNG/নৌকা)<br>🖱️/👆 ড্র্যাগ = ক্যামেরা ঘোরানো · মোবাইলে জয়স্টিক + বাটন</p>
  <p class="small">🌐 Three.js এখন গেমের সাথেই আছে — CDN লাগবে না। সৎ কথা: এটা ব্রাউজার/ফোনের জন্য হালকা 3D — GTA 6-এর মতো গ্রাফিক্স নয়।</p>
  <p class="small" id="loadFail" style="display:none;color:#ff9">⚠️ 3D লাইব্রেরি লোড হয়নি। ইন্টারনেট/ব্রাউজার আপডেট করে রিলোড করো, বা নিচের 2D ভার্সন খেলো।</p>
+ <p id="retryRow" style="display:none"><button id="retryBtn" onclick="location.reload()">🔄 আবার চেষ্টা করো (Retry)</button></p>
  <p><a href="index-2d.html">🎮 পুরনো 2D ভার্সন খেলো</a></p>
 </div></div>
 
@@ -137,10 +153,13 @@ body.lefty #btns{right:auto;left:calc(18px + env(safe-area-inset-left))}
  <div class="setRow"><label>🌦️ আবহাওয়া</label><select id="setWeather"><option value="sunny">☀️ রোদ</option><option value="rain">🌧️ বৃষ্টি</option><option value="snow">❄️ শীত</option></select></div>
  <div class="setRow"><label>🕘 সময়</label><select id="setTime"><option value="7">সকাল</option><option value="12">দুপুর</option><option value="17.5">বিকেল</option><option value="20">রাত</option></select></div>
  <div class="row"><button id="setSound">🔊 সাউন্ড</button><button id="setVoice">🗣️ বাংলা ভয়েস</button><button id="setFull">⛶ ফুলস্ক্রিন</button></div>
+ <div id="diag">📊 পারফরম্যান্স: <b id="diagFps">—</b> FPS · Draw calls: <b id="diagCalls">—</b> · Objects: <b id="diagObj">—</b><br><span class="small">FPS কম হলে Low কোয়ালিটি ব্যবহার করো।</span></div>
  <div class="row"><button id="resetBtn">🗑️ সেভ মুছে নতুন খেলা</button><button class="closeOv">বন্ধ করো</button></div></div></div>
 <div class="overlay" id="mapOv"><div class="box"><h2>🗺️ বাংলাদেশ ম্যাপ — বিভাগ · জেলা · থানা</h2>
- <p class="small">স্টাইলাইজড গেম-ম্যাপ: ৮ বিভাগের এলাকায় ফাস্ট ট্রাভেল করা যাবে। জেলা/থানা খুঁজে ট্যাপ করলেই সেই বিভাগের এলাকায় যাবে।</p>
+ <p class="small">স্টাইলাইজড গেম-ম্যাপ (আসল ভূগোল নয়): প্রতিটা জেলা/থানার নিজস্ব আলাদা গেম-কোঅর্ডিনেট আছে — ট্যাপ করলেই সেই জায়গায় ফাস্ট ট্রাভেল হবে, গোলাপি পিনে চিহ্ন থাকবে।</p>
  <canvas id="bdMap" width="900" height="520"></canvas>
+ <div class="row"><button id="mapZoomOut">➖ জুম আউট</button><button id="mapZoomIn">➕ জুম ইন</button><button id="mapMyLoc">📍 আমার অবস্থান</button></div>
+ <p id="mapInfo" class="small"></p>
  <div class="mapGrid" id="divBtns"></div>
  <input id="mapSearch" placeholder="🔎 জেলা বা থানা খুঁজো… যেমন: নরসিংদী / সাভার">
  <div id="mapResults"></div>
@@ -166,7 +185,7 @@ body.lefty #btns{right:auto;left:calc(18px + env(safe-area-inset-left))}
 
 <script>
 window.__cthLoad=function(pct,msg){var b=document.getElementById('loadBar'),t=document.getElementById('loadText');if(b)b.style.width=pct+'%';if(t&&msg)t.textContent=msg;};
-window.__cthFail=function(msg){var e=document.getElementById('loadFail');if(e){e.style.display='block';if(msg)e.textContent=msg;}window.__cthLoad(100,'❌ লোড ব্যর্থ');var pb=document.getElementById('playBtn');if(pb){pb.disabled=true;pb.textContent='❌ লোড হয়নি — রিলোড করো';}};
+window.__cthFail=function(msg){var e=document.getElementById('loadFail');if(e){e.style.display='block';if(msg)e.textContent=msg;}var r=document.getElementById('retryRow');if(r)r.style.display='block';window.__cthLoad(100,'❌ লোড ব্যর্থ');var pb=document.getElementById('playBtn');if(pb){pb.disabled=true;pb.textContent='❌ লোড হয়নি — রিলোড করো';}};
 (function(){try{var c=document.createElement('canvas');var gl=c.getContext('webgl2')||c.getContext('webgl')||c.getContext('experimental-webgl');
  if(!gl){window.__cthWebGL=false;setTimeout(function(){window.__cthFail('⚠️ তোমার ব্রাউজার/ফোনে WebGL চালু নেই — 3D চলবে না। Chrome আপডেট করো বা নিচের 2D ভার্সন খেলো।');},50);}
  else{window.__cthWebGL=true;try{var ext=gl.getExtension('WEBGL_lose_context');if(ext)ext.loseContext();}catch(e){}}}catch(e){window.__cthWebGL=false;}})();
@@ -1563,9 +1582,10 @@ const S={coins:0,hp:100,en:100,mission:0,prog:0,quality:'medium',autoQ:true,soun
 let job=null;
 const params=new URLSearchParams(location.search);
 if(params.get('t'))S.time=parseFloat(params.get('t'))||9;
-function save(){try{localStorage.setItem('cth3d',JSON.stringify({coins:S.coins,hp:S.hp,en:S.en,mission:S.mission,prog:S.prog,
+const SAVE_VERSION=2;
+function save(){try{localStorage.setItem('cth3d',JSON.stringify({v:SAVE_VERSION,savedAt:Date.now(),coins:S.coins,hp:S.hp,en:S.en,mission:S.mission,prog:S.prog,
  x:player.pos.x,z:player.pos.z,quality:S.quality,autoQ:S.autoQ,sound:S.sound,items:S.items,voice:S.voice,settings:S.settings}));}catch(e){}}
-function load(){try{const d=JSON.parse(localStorage.getItem('cth3d'));if(!d)return;
+function load(){try{const d=JSON.parse(localStorage.getItem('cth3d'));if(!d||typeof d!=='object')return; /* v1 saves migrate automatically: missing fields get defaults */
  S.coins=d.coins||0;S.hp=d.hp??100;S.en=d.en??100;S.mission=d.mission||0;S.prog=d.prog||0;
  S.quality=d.quality||'medium';S.autoQ=d.autoQ!==false;S.sound=d.sound!==false;S.items=d.items||{};S.voice=d.voice!==false;if(d.settings)S.settings={...S.settings,...d.settings};
  if(typeof d.x==='number'){player.pos.x=clamp(d.x,-WORLD.x,WORLD.x);player.pos.z=clamp(d.z,-WORLD.z,WORLD.z);}
@@ -1875,13 +1895,14 @@ $('saveBtn').onclick=()=>{save();toast('💾 সেভ হয়েছে!');sCl
 $('btnQuality').onclick=()=>{showOv('settingsOv');sClick();};
 $('btnGuide').onclick=()=>{showOv('guideOv');sClick();};
 document.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{S.autoQ=false;applyQuality(b.dataset.q);toast('⚙️ কোয়ালিটি: '+b.textContent);sClick();});
-$('resetBtn').onclick=()=>{try{localStorage.removeItem('cth3d');}catch(e){}location.reload();};
-$('btnSound').onclick=()=>{S.sound=!S.sound;$('btnSound').textContent=S.sound?'🔊':'🔇';
+$('resetBtn').onclick=()=>{if(!confirm('সব সেভ মুছে যাবে: মিশন, কয়েন, XP, অ্যাচিভমেন্ট, পোশাক, পিন, HUD লেআউট আর সব সেটিংস। নিশ্চিত?'))return;
+ try{for(const k of['cth3d','cthPins','cthHudLayout'])localStorage.removeItem(k);}catch(e){}location.reload();};
+$('btnSound').onclick=()=>{S.sound=!S.sound;$('btnSound').textContent=S.sound?'🔊':'🔇';save();syncSettingsUI();if(S.sound){sClick();if(S.started)startAmbience();}};
 $('btnVoice').textContent=S.voice?'🗣️':'🤐';
-$('btnVoice').onclick=()=>{S.voice=!S.voice;$('btnVoice').textContent=S.voice?'🗣️':'🤐';save();
+$('btnVoice').onclick=()=>{S.voice=!S.voice;$('btnVoice').textContent=S.voice?'🗣️':'🤐';save();syncSettingsUI();
  if(S.voice)speakBN('বাংলা ভয়েস চালু হয়েছে');else if('speechSynthesis' in window)speechSynthesis.cancel();};
 $('btnWeapon').onclick=()=>cycleWeapon();
-holdBtn('btnFire',()=>{fireHeld=true;fireWeapon();},()=>fireHeld=false);save();if(S.sound)sClick();};
+holdBtn('btnFire',()=>{fireHeld=true;fireWeapon();},()=>fireHeld=false);
 $('btnSound').textContent=S.sound?'🔊':'🔇';
 $('btnHorn').onclick=()=>sHorn();
 // ---------- 🇧🇩 Bangladesh map / fast travel ----------
@@ -1894,40 +1915,74 @@ const DIVISIONS=[
  {name:'সিলেট',x:70,z:55,col:'#66bb6a',districts:['হবিগঞ্জ','মৌলভীবাজার','সুনামগঞ্জ','সিলেট'],thanas:['বিয়ানীবাজার','গোলাপগঞ্জ','শ্রীমঙ্গল','কমলগঞ্জ','ছাতক','মাধবপুর']},
  {name:'রংপুর',x:-120,z:82,col:'#ef5350',districts:['দিনাজপুর','গাইবান্ধা','কুড়িগ্রাম','লালমনিরহাট','নীলফামারী','পঞ্চগড়','রংপুর','ঠাকুরগাঁও'],thanas:['মিঠাপুকুর','পীরগঞ্জ','বিরামপুর','ফুলবাড়ী','উলিপুর','ডিমলা']},
  {name:'ময়মনসিংহ',x:118,z:82,col:'#ffee58',districts:['জামালপুর','ময়মনসিংহ','নেত্রকোণা','শেরপুর'],thanas:['ত্রিশাল','ভালুকা','মুক্তাগাছা','সরিষাবাড়ী','দুর্গাপুর','নালিতাবাড়ী']}];
-function fastTravel(div,label){
+let mapZoom=1,mapDest=null;
+function safeSpot(x,z){
+ for(let r=0;r<60;r+=4){for(let a=0;a<8;a++){
+  const nx=clamp(x+Math.cos(a*Math.PI/4)*r,-238,238),nz=clamp(z+Math.sin(a*Math.PI/4)*r,-183,183);
+  if(nz>2&&nz<34&&Math.abs(nx)>6.2)continue; /* river band */
+  let bad=false;for(const c of colliders){if(nx>c.x1-2&&nx<c.x2+2&&nz>c.z1-2&&nz<c.z2+2){bad=true;break;}}
+  if(!bad)return{x:Math.round(nx),z:Math.round(nz)};}}
+ return{x:Math.round(clamp(x,-238,238)),z:Math.round(clamp(z,-183,183))};}
+function placeCoords(div,kind,name){
+ const list=kind==='জেলা'?div.districts:div.thanas;
+ const i=Math.max(0,list.indexOf(name));
+ const gx=(i%5)-2,gy=Math.floor(i/5)-1;
+ const off=kind==='জেলা'?0:7;
+ return safeSpot(div.x+gx*15+off,div.z+gy*15+(kind==='জেলা'?0:8));}
+function fastTravel(div,label,coords){
  if(S.inCar&&myCar.fly&&myCar.pos.y>2.5){toast('🛬 আগে মাটিতে নামো, তারপর ফাস্ট ট্রাভেল');return;}
+ const dest=coords||safeSpot(div.x,div.z);
  const target=S.inCar?myCar:player;
- target.pos.x=div.x;target.pos.z=div.z;if(target.speed!==undefined)target.speed=0;
- if(S.inCar){myCar.mesh.position.set(div.x,myCar.type==='boat'?0.12:groundY(div.x,div.z),div.z);player.pos.copy(myCar.pos);}
- else{player.pos.y=groundY(div.x,div.z);player.vel.x=0;player.vel.z=0;playerMesh.position.copy(player.pos);}
- camYaw=Math.PI;camPitch=0.33;
- $('mapOv').style.display='none';toast(`🗺️ ${label||div.name+' বিভাগ'} এলাকায় পৌঁছেছো!`,3600);
+ target.pos.x=dest.x;target.pos.z=dest.z;if(target.speed!==undefined)target.speed=0;
+ if(S.inCar){myCar.mesh.position.set(dest.x,myCar.type==='boat'?0.12:groundY(dest.x,dest.z),dest.z);player.pos.copy(myCar.pos);}
+ else{player.pos.y=groundY(dest.x,dest.z);player.vel.x=0;player.vel.z=0;playerMesh.position.copy(player.pos);}
+ camYaw=Math.PI;camPitch=0.33;mapDest={x:dest.x,z:dest.z,label:label||div.name};
+ if(typeof addPin==='function')addPin(dest.x,dest.z);
+ $('mapOv').style.display='none';toast(`🗺️ ${label||div.name+' বিভাগ'} এলাকায় পৌঁছেছো! (${dest.x}, ${dest.z})`,3600);
  speakBN((label||div.name)+' এলাকায় স্বাগতম');beep(880,0.18,'triangle',0.14);updateHUD();save();}
 function drawBDMap(){const c=$('bdMap'),g=c.getContext('2d');g.clearRect(0,0,900,520);
- g.fillStyle='#0b2e2a';g.fillRect(0,0,900,520);
+ g.fillStyle='#04182c';g.fillRect(0,0,900,520);
+ g.save();g.translate(450,260);g.scale(mapZoom,mapZoom);g.translate(-450,-260);
  const pts=[[300,40],[520,30],[650,90],[720,150],[680,230],[760,330],[700,470],[610,420],[540,470],[430,430],[360,480],[300,390],[190,360],[150,250],[210,140]];
  g.beginPath();pts.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.closePath();
- g.fillStyle='#176b4a';g.fill();g.lineWidth=5;g.strokeStyle='#aef3c5';g.stroke();
- g.strokeStyle='rgba(120,200,255,.75)';g.lineWidth=7;g.beginPath();g.moveTo(330,60);g.quadraticCurveTo(470,220,560,450);g.stroke();
+ g.fillStyle='#0e4d3a';g.fill();g.lineWidth=5/mapZoom;g.strokeStyle='#22d3ee';g.stroke();
+ g.strokeStyle='rgba(56,189,248,.8)';g.lineWidth=7/mapZoom;g.beginPath();g.moveTo(330,60);g.quadraticCurveTo(470,220,560,450);g.stroke();
  g.beginPath();g.moveTo(220,180);g.quadraticCurveTo(420,280,650,430);g.stroke();
  const pos={ঢাকা:[470,265],চট্টগ্রাম:[650,355],খুলনা:[330,365],রাজশাহী:[300,185],বরিশাল:[455,400],সিলেট:[650,150],রংপুর:[330,100],ময়মনসিংহ:[520,145]};
  g.font='900 25px "Noto Sans Bengali",sans-serif';g.textAlign='center';
  for(const d of DIVISIONS){const p=pos[d.name];g.fillStyle=d.col;g.beginPath();g.arc(p[0],p[1],17,0,7);g.fill();
   g.fillStyle='#fff';g.fillText(d.name,p[0],p[1]-26);}
- g.fillStyle='#dff';g.font='700 19px sans-serif';g.fillText('🇧🇩 ৮ বিভাগ · ৬৪ জেলা',450,505);}
+ /* player position: world (-250..250,-195..195) -> stylized map area */
+ const pp=S.inCar?myCar.pos:player.pos;
+ const px=450+(pp.x/250)*300,py=260+(pp.z/195)*220;
+ g.fillStyle='#fff';g.strokeStyle='#000';g.lineWidth=3;g.beginPath();g.arc(px,py,11,0,7);g.fill();g.stroke();
+ g.fillStyle='#04182c';g.font='900 15px sans-serif';g.fillText('তুমি',px,py+5);
+ if(mapDest){const dx=450+(mapDest.x/250)*300,dy=260+(mapDest.z/195)*220;
+  g.fillStyle='#ff4081';g.beginPath();g.arc(dx,dy,10,0,7);g.fill();
+  g.strokeStyle='#ff8ac2';g.lineWidth=3;g.beginPath();g.moveTo(px,py);g.lineTo(dx,dy);g.stroke();}
+ g.restore();
+ g.fillStyle='#a5f3fc';g.font='700 19px sans-serif';g.textAlign='center';
+ g.fillText('🇧🇩 ৮ বিভাগ · ৬৪ জেলা · জুম '+mapZoom.toFixed(1)+'×',450,505);
+ const info=$('mapInfo');
+ if(info)info.textContent='📍 এখন আছো: '+locName(pp.x,pp.z)+' ('+Math.round(pp.x)+', '+Math.round(pp.z)+')'+(mapDest?' · 🎯 গন্তব্য: '+mapDest.label:'');}
 function renderMapResults(q=''){const box=$('mapResults');box.innerHTML='';q=q.trim();
  let n=0;
  for(const d of DIVISIONS){
   for(const [kind,list] of [['জেলা',d.districts],['থানা',d.thanas]]){
    for(const name of list){if(q&&!name.includes(q))continue;if(++n>40)break;
-    const b=document.createElement('button');b.textContent=`${kind==='জেলা'?'🏙️':'🏘️'} ${name} ${kind} — ${d.name} বিভাগ`;
-    b.onclick=()=>fastTravel(d,name+' '+kind);box.appendChild(b);}}}
+    const co=placeCoords(d,kind,name);
+    const b=document.createElement('button');b.textContent=`${kind==='জেলা'?'🏙️':'🏘️'} ${name} ${kind} — ${d.name} বিভাগ (${co.x}, ${co.z})`;
+    b.onclick=()=>fastTravel(d,name+' '+kind,co);box.appendChild(b);}}}
  if(!box.children.length)box.innerHTML='<p class="small">কিছু পাওয়া যায়নি — অন্য নাম লিখো</p>';}
 {const db=$('divBtns');
  for(const d of DIVISIONS){const b=document.createElement('button');
   b.textContent=`📍 ${d.name} বিভাগ (${d.districts.length} জেলা)`;
   b.onclick=()=>fastTravel(d);db.appendChild(b);}
  $('mapSearch').addEventListener('input',e=>renderMapResults(e.target.value));
+ $('mapZoomIn').onclick=()=>{mapZoom=clamp(mapZoom*1.3,0.7,3.2);drawBDMap();sClick();};
+ $('mapZoomOut').onclick=()=>{mapZoom=clamp(mapZoom/1.3,0.7,3.2);drawBDMap();sClick();};
+ $('mapMyLoc').onclick=()=>{mapZoom=1.6;drawBDMap();sClick();
+  const pp=S.inCar?myCar.pos:player.pos;toast('📍 তুমি এখন: '+locName(pp.x,pp.z));};
  renderMapResults();}
 $('btnMap').onclick=()=>{drawBDMap();showOv('mapOv');sClick();};
 // ---------- fullscreen / camera / settings wiring ----------
@@ -1972,8 +2027,40 @@ setInterval(()=>{const show=S.started&&IS_MOBILE&&innerHeight>innerWidth&&!docum
 addEventListener('keydown',e=>{if(e.code==='KeyM'&&S.started){drawBDMap();showOv('mapOv');}
  if(e.code==='KeyC'&&S.started)$('btnCam').click();});
 $('playBtn').onclick=()=>startGame();
-function startGame(){if(S.started)return;S.started=true;$('start').style.display='none';
+function startGame(){if(S.started)return;S.started=true;startAmbience();$('start').style.display='none';
  beep(660,0.15,'triangle',0.12);speakBN('স্বাগতম! মিশন হলো, '+MISSIONS[Math.min(S.mission,TOTAL_MISSIONS-1)].text());toast(S.mission>=TOTAL_MISSIONS?'🎉 আবার স্বাগতম! মুক্তভাবে ঘোরো':'🎯 হলুদ তীর অনুসরণ করে মিশন শেষ করো!',4200);updateHUD();}
+
+
+// ---------- PACK 6: ambience/engine audio, visibility, diagnostics ----------
+let ambNodes=null,engNodes=null;
+function ensureAC(){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();return AC;}catch(e){return null;}}
+function startAmbience(){if(ambNodes||!S.sound)return;const ac=ensureAC();if(!ac)return;
+ try{const len=ac.sampleRate*2,buf=ac.createBuffer(1,len,ac.sampleRate),ch=buf.getChannelData(0);
+  let last=0;for(let i=0;i<len;i++){const w=Math.random()*2-1;last=(last+0.02*w)/1.02;ch[i]=last*3.2;}
+  const src=ac.createBufferSource();src.buffer=buf;src.loop=true;
+  const f=ac.createBiquadFilter();f.type='lowpass';f.frequency.value=420;
+  const g=ac.createGain();g.gain.value=0.035;
+  src.connect(f).connect(g).connect(ac.destination);src.start();
+  ambNodes={src,g};}catch(e){}}
+function setEngine(on,speed){if(!S.sound)on=false;
+ if(on&&!engNodes){const ac=ensureAC();if(!ac)return;
+  try{const o=ac.createOscillator(),g=ac.createGain();o.type='sawtooth';o.frequency.value=55;g.gain.value=0.0;
+   const f=ac.createBiquadFilter();f.type='lowpass';f.frequency.value=320;
+   o.connect(f).connect(g).connect(ac.destination);o.start();engNodes={o,g};}catch(e){}}
+ if(engNodes){const t=AC.currentTime;
+  engNodes.g.gain.setTargetAtTime(on?0.028+Math.min(0.05,Math.abs(speed||0)*0.0016):0,t,0.12);
+  engNodes.o.frequency.setTargetAtTime(52+Math.abs(speed||0)*4.2,t,0.12);}}
+document.addEventListener('visibilitychange',()=>{
+ if(document.hidden){save();if(AC&&AC.state==='running')AC.suspend().catch(()=>{});
+  if('speechSynthesis' in window)speechSynthesis.cancel();}
+ else{if(AC&&S.sound)AC.resume().catch(()=>{});clockT.getDelta();}});
+setInterval(()=>{
+ const f=$('diagFps');if(f)f.textContent=Math.round(fpsEMA);
+ const c=$('diagCalls');if(c)c.textContent=renderer.info.render.calls;
+ const o=$('diagObj');if(o)o.textContent=cullables.length;
+ setEngine(S.started&&S.inCar&&!S.paused&&myCar.type!=='train',S.inCar?myCar.speed:0);
+ if(ambNodes)ambNodes.g.gain.value=S.sound?0.035:0;
+},600);
 
 // ---------- day / night ----------
 const C={dayTop:new THREE.Color(0x2f7fd0),dayBot:new THREE.Color(0xcfeaf7),
@@ -3024,7 +3111,7 @@ applyHudLayout();
 if(params.get('hudedit'))setTimeout(()=>setHudEdit(true),300);
 window.__cth={S,player,renderer,scene,camera,get fps(){return fpsEMA},get drawCalls(){return renderer.info.render.calls},cullables,vehicles,gf,targets,police,train,MISSIONS,projectiles,
  get myCar(){return myCar},get job(){return job},
- setCamYaw:v=>{camYaw=v},toggleCar,interact,fireWeapon,setWeapon,cycleWeapon,startJob,completeMission,DIVISIONS,fastTravel,traffic,npcs,bdMovers,WORLD,addPin,clearPins,nearestEnterable,get pins(){return pins},get activePin(){return activePin},get crouch(){return crouchOn},setCrouch:v=>{crouchOn=v},friend,CAFE,CLUB,MAFIA,LESSONS,openLessons,openLesson,playDance,renderProfile,gainXP,levelOf,applyOutfit,get insideCafe(){return insideCafe},get insideClub(){return insideClub},get prone(){return proneOn},toggleProne,throwGrenade,useMedkit,applyHudSettings,setHudEdit,get hudLayout(){return hudLayout},applyHudLayout,captureHud};
+ setCamYaw:v=>{camYaw=v},toggleCar,interact,fireWeapon,setWeapon,cycleWeapon,startJob,completeMission,DIVISIONS,fastTravel,traffic,npcs,bdMovers,WORLD,addPin,clearPins,nearestEnterable,get pins(){return pins},get activePin(){return activePin},get crouch(){return crouchOn},setCrouch:v=>{crouchOn=v},friend,CAFE,CLUB,MAFIA,LESSONS,openLessons,openLesson,playDance,renderProfile,gainXP,levelOf,applyOutfit,get insideCafe(){return insideCafe},get insideClub(){return insideClub},get prone(){return proneOn},toggleProne,throwGrenade,useMedkit,applyHudSettings,setHudEdit,placeCoords,safeSpot,drawBDMap,renderMapResults,get mapDest(){return mapDest},get hudLayout(){return hudLayout},applyHudLayout,captureHud};
 window.__cth3dLoaded=true;window.__cthLoad(100,'✅ তৈরি! খেলা শুরু করো');
 {const pb=$('playBtn');pb.disabled=false;pb.style.opacity='1';pb.textContent='▶️ খেলা শুরু করো';}
 if(params.get('auto')==='1')startGame();
