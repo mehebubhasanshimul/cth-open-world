@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="bn"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>CTH Open World — বাংলাদেশ | MEHEBUB HASAN SHIMUL</title>
+<meta name="description" content="বাংলাদেশের গ্রাম থেকে শহর — ব্রাউজারে খেলার ওপেন ওয়ার্ল্ড গেম। মিশন, NPC, বাজার, গাড়ি, নদী। CYBER TEAM HELP">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{--g:#00c853;--r:#ff3355;--gold:#ffc400;--panel:rgba(10,18,28,.82);--txt:#fff}
+html,body{height:100%;overflow:hidden;background:#07120c;font-family:'Noto Sans Bengali',system-ui,sans-serif;color:var(--txt)}
+#game{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.hud{position:fixed;z-index:5;pointer-events:none}
+#top{top:10px;left:10px;right:10px;display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.card{background:var(--panel);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:10px 12px;backdrop-filter:blur(8px);box-shadow:0 8px 24px rgba(0,0,0,.35)}
+#logo{font-weight:900;font-size:18px;letter-spacing:.5px}
+#logo span{color:var(--gold)}
+#credit{font-size:10px;opacity:.85}
+.bar{width:150px;height:10px;background:rgba(255,255,255,.18);border-radius:99px;overflow:hidden;margin-top:4px}
+.bar i{display:block;height:100%;border-radius:99px;transition:width .3s}
+#hp i{background:linear-gradient(90deg,#ff3355,#ff7a59)}#en i{background:linear-gradient(90deg,#00c853,#aeea00)}
+#stats{font-size:13px;line-height:1.5;text-align:right}
+#mission{top:118px;left:10px;max-width:300px;font-size:13px}
+#mission b{color:var(--gold)}
+#minimap{position:fixed;right:10px;top:118px;z-index:5;width:128px;height:96px;border-radius:14px;border:2px solid rgba(255,255,255,.35);background:#123;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+button{pointer-events:auto;cursor:pointer;border:0;border-radius:14px;padding:10px 14px;font-weight:800;font-family:inherit;background:linear-gradient(135deg,#00c853,#009688);color:#fff;box-shadow:0 6px 16px rgba(0,0,0,.35);transition:transform .15s,filter .15s}
+button:hover{transform:translateY(-2px) scale(1.03);filter:brightness(1.15)}
+button:active{transform:scale(.96)}
+#menuBtns{top:10px;left:50%;transform:translateX(-50%);display:flex;gap:6px}
+#menuBtns button{padding:8px 10px;font-size:13px;background:rgba(10,18,28,.85);border:1px solid rgba(255,255,255,.25)}
+#toast{position:fixed;left:50%;bottom:150px;transform:translateX(-50%) translateY(20px);z-index:9;background:var(--panel);border:1px solid var(--gold);padding:12px 18px;border-radius:16px;font-weight:700;opacity:0;transition:.3s;max-width:92vw;text-align:center;pointer-events:none}
+#toast.show{opacity:1;transform:translateX(-50%)}
+#dialog{position:fixed;left:50%;bottom:132px;transform:translateX(-50%);z-index:8;width:min(560px,94vw);display:none}
+#dialog h3{color:var(--gold);margin-bottom:4px}
+#dialog p{font-size:15px;line-height:1.6}
+#dialog button{margin-top:8px}
+#joy{position:fixed;left:22px;bottom:26px;z-index:7;width:128px;height:128px;border-radius:50%;background:rgba(255,255,255,.10);border:2px solid rgba(255,255,255,.35);touch-action:none}
+#stick{position:absolute;left:39px;top:39px;width:50px;height:50px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#00c853 60%,#007a33);box-shadow:0 6px 16px rgba(0,0,0,.4)}
+#btns{position:fixed;right:18px;bottom:22px;z-index:7;display:grid;grid-template-columns:64px 64px;gap:10px}
+#btns button{width:64px;height:64px;border-radius:50%;font-size:22px;padding:0}
+#btnAct{background:linear-gradient(135deg,#ffc400,#ff7a00);color:#222}
+.overlay{position:fixed;inset:0;z-index:20;display:none;align-items:center;justify-content:center;background:rgba(2,10,6,.72);backdrop-filter:blur(6px);padding:16px}
+.overlay .box{width:min(560px,96vw);max-height:92vh;overflow:auto;background:linear-gradient(160deg,#0b2417,#0a1626);border:1px solid rgba(255,255,255,.25);border-radius:24px;padding:24px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.6)}
+.overlay h1{font-size:34px;line-height:1.2;background:linear-gradient(90deg,#00e676,#ffc400,#ff3355);-webkit-background-clip:text;background-clip:text;color:transparent}
+.overlay p{line-height:1.7;margin:10px 0;font-size:15px}
+.overlay .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.shopItem{display:flex;justify-content:space-between;align-items:center;gap:10px;background:rgba(255,255,255,.08);padding:12px;border-radius:14px;margin:8px 0;text-align:left}
+label{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.12);text-align:left}
+select,input[type=range]{accent-color:var(--g)}
+@media(max-width:700px){#logo{font-size:15px}.bar{width:104px}#mission{top:104px;max-width:210px;font-size:12px}#minimap{width:96px;height:72px;top:104px}#menuBtns{top:auto;bottom:170px}#toast{bottom:250px}#dialog{bottom:238px}}
+</style></head><body>
+<canvas id="game"></canvas>
+<div class="hud" id="top">
+ <div class="card"><div id="logo">🇧🇩 CTH <span>OPEN WORLD</span></div><div id="credit">MEHEBUB HASAN SHIMUL · CYBER TEAM HELP</div>
+ <div class="bar" id="hp"><i></i></div><div class="bar" id="en"><i></i></div></div>
+ <div class="card" id="stats">🪙 <b id="coins">0</b> &nbsp; ⭐ <b id="score">0</b><br><span id="clock">☀️ সকাল</span><br><span id="place">🏡 গ্রাম</span></div>
+</div>
+<div class="hud" id="menuBtns">
+ <button id="btnPause">⏸️</button><button id="btnRain">🌧️ বৃষ্টি</button><button id="btnSound">🔊</button><button id="btnGuide">❓ গাইড</button><button id="btnSave">💾 সেভ</button>
+</div>
+<div class="hud card" id="mission">🎯 <b>মিশন</b><div id="missionText"></div><div id="missionProg" style="opacity:.85"></div></div>
+<canvas id="minimap" width="256" height="192"></canvas>
+<div id="toast"></div>
+<div class="card" id="dialog"><h3 id="dlgName"></h3><p id="dlgText"></p><button id="dlgClose">ঠিক আছে 👍</button></div>
+<div id="joy"><div id="stick"></div></div>
+<div id="btns"><button id="btnRun" title="দৌড়">🏃</button><button id="btnAct" title="কাজ">✋</button><button id="btnCar" title="গাড়ি">🚗</button><button id="btnShop" title="দোকান">🛒</button></div>
+
+<div class="overlay" id="startScr"><div class="box">
+<h1>🇧🇩 CTH OPEN WORLD</h1>
+<p><b>বাংলাদেশ: গ্রাম থেকে শহর</b><br>নদী, সেতু, বাজার, স্কুল, মসজিদ, ধানক্ষেত আর শহরের রাস্তা — পুরো ম্যাপ ঘুরে বেড়াও, মানুষের সাথে কথা বলো, মিশন শেষ করো, গাড়ি চালাও!</p>
+<p>🎮 WASD / তীর চিহ্ন অথবা জয়স্টিক · Shift = দৌড় · E = কথা/কাজ · F = গাড়ি</p>
+<div class="row"><button id="btnStart" style="font-size:18px;padding:14px 28px">▶️ খেলা শুরু</button><button id="btnContinue">💾 সেভ থেকে চালিয়ে যাও</button></div>
+<p style="font-size:12px;opacity:.8">MEHEBUB HASAN SHIMUL · CYBER TEAM HELP</p>
+</div></div>
+
+<div class="overlay" id="pauseScr"><div class="box"><h1>⏸️ বিরতি</h1>
+<label>🎵 সাউন্ড <input type="checkbox" id="setSound" checked></label>
+<label>🌧️ বৃষ্টি <input type="checkbox" id="setRain"></label>
+<label>🏃 গতি <input type="range" id="setSpeed" min="70" max="140" value="100"></label>
+<label>🌗 দিনের গতি <input type="range" id="setDay" min="0" max="200" value="100"></label>
+<div class="row"><button id="btnResume">▶️ আবার খেলো</button><button id="btnReset">🔄 নতুন খেলা</button></div>
+</div></div>
+
+<div class="overlay" id="guideScr"><div class="box"><h1>❓ গাইড</h1>
+<p style="text-align:left">🏃 <b>চলা:</b> WASD / তীর / জয়স্টিক<br>⚡ <b>দৌড়:</b> Shift বা 🏃 বাটন<br>✋ <b>কথা/কাজ:</b> E বা ✋ বাটন (মানুষ, দোকান, প্যাকেজের কাছে)<br>🚗 <b>গাড়ি:</b> F বা 🚗 বাটন (গাড়ির কাছে গিয়ে)<br>🛒 <b>দোকান:</b> বাজারে গিয়ে 🛒<br>🎯 হলুদ তীর মিশনের জায়গা দেখায়। মিনিম্যাপে সাদা বিন্দু তুমি।<br>💾 অগ্রগতি নিজে নিজে সেভ হয়।</p>
+<div class="row"><button id="btnGuideClose">বুঝেছি 👍</button></div></div></div>
+
+<div class="overlay" id="shopScr"><div class="box"><h1>🛒 বাজারের দোকান</h1><p>🪙 তোমার কয়েন: <b id="shopCoins">0</b></p>
+<div id="shopList"></div>
+<div class="row"><button id="btnShopClose">বন্ধ করো</button></div></div></div>
+
+<script>
+"use strict";
+const cvs=document.getElementById('game'),ctx=cvs.getContext('2d');
+const mm=document.getElementById('minimap'),mmx=mm.getContext('2d');
+const W=3400,H=2500;
+let VW=0,VH=0,DPR=1;
+function resize(){DPR=Math.min(devicePixelRatio||1,2);VW=innerWidth;VH=innerHeight;cvs.width=VW*DPR;cvs.height=VH*DPR;ctx.setTransform(DPR,0,0,DPR,0,0)}
+addEventListener('resize',resize);resize();
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+const rnd=(a,b)=>a+Math.random()*(b-a);
+// ---------- World ----------
+const buildings=[],trees=[],coinsArr=[],npcs=[],cars=[],solids=[];
+function addB(x,y,w,h,c,label,icon){const b={x,y,w,h,c,label,icon};buildings.push(b);solids.push(b);return b}
+// Village (west), town (east), river vertical middle x 1550-1750, bridge y 1150
+for(let i=0;i<14;i++)addB(180+(i%4)*300,220+Math.floor(i/4)*330+rnd(-30,30),150,110,['#f4a261','#e9c46a','#90be6d','#f28482'][i%4],'বাড়ি','🏠');
+addB(420,1420,240,170,'#43aa8b','স্কুল','🏫');addB(980,300,220,190,'#f1fa8c','মসজিদ','🕌');
+addB(900,1750,260,180,'#ffb703','বাজার','🛒');addB(300,1950,200,140,'#90e0ef','পুকুরঘাট','🎣');
+for(let i=0;i<18;i++)addB(1950+(i%5)*270,180+Math.floor(i/5)*430+rnd(-25,25),170,260,['#8ecae6','#ffb4a2','#b9fbc0','#ffc6ff'][i%4],'ভবন','🏢');
+addB(2250,1850,340,220,'#ffd166','শপিং মার্কেট','🏬');addB(2850,1750,260,190,'#a2d2ff','হাসপাতাল','🏥');
+addB(2000,1050,240,170,'#caffbf','বাসস্ট্যান্ড','🚌');
+for(let i=0;i<260;i++){const x=rnd(40,W-40),y=rnd(40,H-40);if(x>1500&&x<1800)continue;trees.push({x,y,r:rnd(16,30)})}
+for(let i=0;i<60;i++){let x=rnd(80,W-80),y=rnd(80,H-80);if(x>1520&&x<1780)x=1400;coinsArr.push({x,y,taken:false,bob:rnd(0,6)})}
+const npcDefs=[['রহিম চাচা','আসসালামু আলাইকুম বাবা! বাজারে যাইতেছো নাকি?',700,900,'🧓'],['ফাতেমা আপা','আমাদের গ্রামটা সুন্দর না? নদীর ধারে হাঁটতে খুব ভালো লাগে।',1050,1500,'🧕'],['করিম','শহরে গেলে সাবধানে রাস্তা পার হইও, গাড়ি অনেক!',2300,800,'👨'],['ছোট্ট মিম','আমি স্কুলে যাই! তুমি কি আমার সাথে খেলবে?',560,1250,'👧'],['দোকানদার সেলিম','আসেন আসেন! গরম চা আর সিঙ্গারা আছে, কয়েন দিলেই হবে।',1030,1680,'🧔'],['ট্রাফিক পুলিশ','রাস্তায় নিয়ম মেনে চলুন, হেলমেট পরুন।',2650,1300,'👮'],['জেলে হাসান','আজ নদীতে বড় রুই মাছ ধরছি!',1420,700,'🎣'],['শিক্ষিকা নাসরিন','পড়াশোনা করলে জীবনে বড় হওয়া যায়।',500,1580,'👩‍🏫']];
+npcDefs.forEach(d=>npcs.push({name:d[0],text:d[1],x:d[2],y:d[3],icon:d[4],hx:d[2],hy:d[3],t:rnd(0,9),vx:0,vy:0}));
+for(let i=0;i<7;i++)cars.push({x:1900+i*190,y:i%2?1010:1230,vx:(i%2?-1:1)*rnd(90,150),c:['#ff3355','#ffc400','#2196f3','#00c853','#9c27b0'][i%5],parked:false,angle:i%2?Math.PI:0});
+const playerCar={x:1250,y:1180,vx:0,vy:0,c:'#ff5722',parked:true,angle:0,mine:true};cars.push(playerCar);
+// ---------- State ----------
+let S={x:650,y:1100,hp:100,en:100,coins:20,score:0,mission:0,prog:0,day:.32,rain:false,sound:true,inCar:false,talked:{}};
+let playing=false,paused=false,keys={},joy={x:0,y:0,on:false},runBtn=false,cam={x:0,y:0},time=0;
+const missions=[
+ {t:'🪙 ১০টা কয়েন সংগ্রহ করো',goal:10,reward:30},
+ {t:'💬 ৩ জন মানুষের সাথে কথা বলো',goal:3,reward:40},
+ {t:'📦 প্যাকেজটা বাজারে পৌঁছে দাও (স্কুলের পাশ থেকে নাও)',goal:2,reward:60},
+ {t:'🌉 সেতু পার হয়ে শহরের বাসস্ট্যান্ডে যাও',goal:1,reward:80},
+ {t:'🚗 গাড়ি চালিয়ে শপিং মার্কেটে যাও',goal:1,reward:100},
+ {t:'🏆 সব মিশন শেষ! মুক্তভাবে ঘুরে বেড়াও, কয়েন জমাও',goal:9999,reward:0}];
+let pkg={x:700,y:1420,state:'wait'}; // wait|carry|done
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),2800)}
+// ---------- Audio ----------
+let AC=null;function beep(f,d=.12,type='sine',g=.06){if(!S.sound)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),gn=AC.createGain();o.type=type;o.frequency.value=f;gn.gain.setValueAtTime(g,AC.currentTime);gn.gain.exponentialRampToValueAtTime(.001,AC.currentTime+d);o.connect(gn).connect(AC.destination);o.start();o.stop(AC.currentTime+d)}catch(e){}}
+const sCoin=()=>{beep(950,.09,'sine',.05);setTimeout(()=>beep(1400,.12,'sine',.05),70)};
+const sWin=()=>[523,659,784,1046].forEach((f,i)=>setTimeout(()=>beep(f,.18,'triangle',.07),i*110));
+// ---------- Save ----------
+function save(silent){try{localStorage.setItem('cth-open-world',JSON.stringify({...S,talked:S.talked,pkgState:pkg.state,coinsTaken:coinsArr.map(c=>c.taken)}));if(!silent)toast('💾 সেভ হয়ে গেছে!')}catch(e){}}
+function load(){try{const d=JSON.parse(localStorage.getItem('cth-open-world'));if(!d)return false;Object.assign(S,d);pkg.state=d.pkgState||'wait';(d.coinsTaken||[]).forEach((t,i)=>{if(coinsArr[i])coinsArr[i].taken=t});return true}catch(e){return false}}
+// ---------- Input ----------
+addEventListener('keydown',e=>{keys[e.key.toLowerCase()]=true;if(e.key==='e'||e.key==='E')interact();if(e.key==='f'||e.key==='F')toggleCar();if(e.key==='Escape')togglePause()});
+addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
+const joyEl=document.getElementById('joy'),stick=document.getElementById('stick');
+function joyMove(e){const r=joyEl.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;let dx=e.clientX-cx,dy=e.clientY-cy;const m=Math.hypot(dx,dy),max=42;if(m>max){dx*=max/m;dy*=max/m}stick.style.left=(39+dx)+'px';stick.style.top=(39+dy)+'px';joy.x=dx/max;joy.y=dy/max;joy.on=Math.hypot(joy.x,joy.y)>.18}
+joyEl.addEventListener('pointerdown',e=>{joyEl.setPointerCapture(e.pointerId);joyMove(e)});
+joyEl.addEventListener('pointermove',e=>{if(e.buttons)joyMove(e)});
+const joyEnd=()=>{joy.x=joy.y=0;joy.on=false;stick.style.left='39px';stick.style.top='39px'};
+joyEl.addEventListener('pointerup',joyEnd);joyEl.addEventListener('pointercancel',joyEnd);
+const hold=(id,fn)=>{const el=document.getElementById(id);el.addEventListener('pointerdown',e=>{e.preventDefault();fn(true)});el.addEventListener('pointerup',()=>fn(false));el.addEventListener('pointerleave',()=>fn(false))};
+hold('btnRun',v=>runBtn=v);
+document.getElementById('btnAct').onclick=()=>interact();
+document.getElementById('btnCar').onclick=()=>toggleCar();
+document.getElementById('btnShop').onclick=()=>openShop();
+// ---------- Actions ----------
+function nearest(list,maxD){let best=null,bd=maxD;list.forEach(o=>{const d=dist(S,o);if(d<bd){bd=d;best=o}});return best}
+function missionTarget(){const m=S.mission;
+ if(m===0)return nearest(coinsArr.filter(c=>!c.taken),1e9);
+ if(m===1)return nearest(npcs.filter(n=>!S.talked[n.name]),1e9);
+ if(m===2)return pkg.state==='wait'?pkg:{x:1030,y:1830};
+ if(m===3)return{x:2120,y:1130};
+ if(m===4)return{x:2420,y:1960};
+ return null}
+function addProg(n){S.prog+=n;const m=missions[S.mission];if(S.prog>=m.goal&&S.mission<missions.length-1){S.coins+=m.reward;S.score+=m.reward*2;toast('🎉 মিশন শেষ! +'+m.reward+' কয়েন');sWin();S.mission++;S.prog=0;save(true)}updateHUD()}
+function interact(){
+ const n=nearest(npcs,85);
+ if(n){document.getElementById('dlgName').textContent=n.icon+' '+n.name;document.getElementById('dlgText').textContent=n.text;document.getElementById('dialog').style.display='block';beep(660,.1,'triangle');
+  if(!S.talked[n.name]){S.talked[n.name]=1;S.score+=10;if(S.mission===1)addProg(1)}updateHUD();return}
+ if(pkg.state==='wait'&&dist(S,pkg)<80){pkg.state='carry';toast('📦 প্যাকেজ নিয়েছো! এখন বাজারে নিয়ে যাও');beep(520,.15,'triangle');if(S.mission===2)S.prog=1;updateHUD();return}
+ if(pkg.state==='carry'&&Math.hypot(S.x-1030,S.y-1830)<170){pkg.state='done';toast('✅ প্যাকেজ পৌঁছে গেছে!');if(S.mission===2)addProg(1);else{S.coins+=20}updateHUD();return}
+ const b=buildings.find(b=>S.x>b.x-50&&S.x<b.x+b.w+50&&S.y>b.y-50&&S.y<b.y+b.h+50);
+ if(b){toast(b.icon+' '+b.label);if(b.label==='বাজার'||b.label==='শপিং মার্কেট')openShop();return}
+ toast('কাছে কেউ নেই — মানুষ বা জিনিসের কাছে গিয়ে ✋ চাপো')}
+document.getElementById('dlgClose').onclick=()=>document.getElementById('dialog').style.display='none';
+function toggleCar(){
+ if(S.inCar){S.inCar=false;S.x=playerCar.x+46;S.y=playerCar.y+30;toast('🚶 গাড়ি থেকে নেমেছো');return}
+ if(dist(S,playerCar)<95){S.inCar=true;toast('🚗 গাড়িতে উঠেছো! জয়স্টিক/WASD দিয়ে চালাও');beep(180,.25,'sawtooth',.04)}
+ else toast('🚗 তোমার কমলা গাড়িটা সেতুর কাছে আছে (মিনিম্যাপে কমলা বিন্দু)')}
+const shopItems=[['🍵 চা',5,()=>{S.en=clamp(S.en+25,0,100)}],['🥟 সিঙ্গারা',10,()=>{S.hp=clamp(S.hp+20,0,100);S.en=clamp(S.en+15,0,100)}],['🍛 ভাত-মাছ',25,()=>{S.hp=100;S.en=100}],['🥤 জুস',8,()=>{S.en=clamp(S.en+40,0,100)}],['💊 ওষুধ',30,()=>{S.hp=100}]];
+function openShop(){const nearB=Math.hypot(S.x-1030,S.y-1830)<260||Math.hypot(S.x-2420,S.y-1960)<300;
+ if(!nearB){toast('🛒 দোকান বাজারে — হলুদ ভবনের কাছে যাও');return}
+ document.getElementById('shopCoins').textContent=S.coins;
+ const list=document.getElementById('shopList');list.innerHTML='';
+ shopItems.forEach(it=>{const d=document.createElement('div');d.className='shopItem';d.innerHTML='<span><b>'+it[0]+'</b><br><small>🪙 '+it[1]+' কয়েন</small></span>';const b=document.createElement('button');b.textContent='কিনো';b.onclick=()=>{if(S.coins<it[1]){toast('🪙 কয়েন কম! মিশন করে কয়েন জমাও');return}S.coins-=it[1];it[2]();sCoin();toast(it[0]+' খেয়েছো, শক্তি বেড়েছে!');document.getElementById('shopCoins').textContent=S.coins;updateHUD()};d.appendChild(b);list.appendChild(d)});
+ document.getElementById('shopScr').style.display='flex'}
+document.getElementById('btnShopClose').onclick=()=>document.getElementById('shopScr').style.display='none';
+// ---------- HUD / menus ----------
+function updateHUD(){
+ document.querySelector('#hp i').style.width=S.hp+'%';document.querySelector('#en i').style.width=S.en+'%';
+ document.getElementById('coins').textContent=S.coins;document.getElementById('score').textContent=S.score;
+ const m=missions[S.mission];document.getElementById('missionText').textContent=m.t;
+ document.getElementById('missionProg').textContent=S.mission<5?('অগ্রগতি: '+Math.min(S.prog,m.goal)+' / '+m.goal+' · পুরস্কার 🪙'+m.reward):'';
+ const hrs=(S.day*24+6)%24,hh=Math.floor(hrs),mmn=Math.floor((hrs-hh)*60);
+ const icon=hrs<5||hrs>=19?'🌙':hrs<8?'🌅':hrs<17?'☀️':'🌇';
+ document.getElementById('clock').textContent=icon+' '+String(hh).padStart(2,'0')+':'+String(mmn).padStart(2,'0')+(S.rain?' 🌧️':'');
+ document.getElementById('place').textContent=S.x<1500?'🏡 গ্রাম':S.x<1820?'🌉 সেতু':'🏙️ শহর';
+ document.getElementById('btnSound').textContent=S.sound?'🔊':'🔇'}
+function togglePause(force){paused=force!==undefined?force:!paused;document.getElementById('pauseScr').style.display=paused?'flex':'none';
+ document.getElementById('setSound').checked=S.sound;document.getElementById('setRain').checked=S.rain}
+document.getElementById('btnPause').onclick=()=>togglePause();
+document.getElementById('btnResume').onclick=()=>togglePause(false);
+document.getElementById('btnReset').onclick=()=>{localStorage.removeItem('cth-open-world');location.reload()};
+document.getElementById('btnRain').onclick=()=>{S.rain=!S.rain;toast(S.rain?'🌧️ বৃষ্টি শুরু!':'☀️ বৃষ্টি থেমেছে');updateHUD()};
+document.getElementById('btnSound').onclick=()=>{S.sound=!S.sound;updateHUD()};
+document.getElementById('btnGuide').onclick=()=>document.getElementById('guideScr').style.display='flex';
+document.getElementById('btnGuideClose').onclick=()=>document.getElementById('guideScr').style.display='none';
+document.getElementById('btnSave').onclick=()=>save(false);
+document.getElementById('setSound').onchange=e=>{S.sound=e.target.checked;updateHUD()};
+document.getElementById('setRain').onchange=e=>{S.rain=e.target.checked;updateHUD()};
+document.getElementById('btnStart').onclick=()=>start(false);
+document.getElementById('btnContinue').onclick=()=>start(true);
+function start(cont){if(cont&&load())toast('💾 সেভ থেকে শুরু!');else if(cont)toast('সেভ পাওয়া যায়নি, নতুন খেলা');
+ document.getElementById('startScr').style.display='none';playing=true;updateHUD();beep(784,.15,'triangle')}
+document.getElementById('startScr').style.display='flex';
+// ---------- Update ----------
+let last=performance.now(),saveT=0;
+function solidAt(x,y,r){if(x>1520&&x<1780&&!(y>1080&&y<1280))return true; // river, bridge gap
+ return solids.some(b=>x>b.x-r&&x<b.x+b.w+r&&y>b.y-r&&y<b.y+b.h+r)}
+function move(ent,dx,dy,r){if(!solidAt(ent.x+dx,ent.y,r))ent.x+=dx;if(!solidAt(ent.x,ent.y+dy,r))ent.y+=dy;ent.x=clamp(ent.x,30,W-30);ent.y=clamp(ent.y,30,H-30)}
+function update(dt){
+ time+=dt;
+ const daySpeed=+document.getElementById('setDay').value/100;
+ S.day=(S.day+dt*daySpeed/240)%1;
+ let ix=0,iy=0;
+ if(keys['a']||keys['arrowleft'])ix-=1;if(keys['d']||keys['arrowright'])ix+=1;
+ if(keys['w']||keys['arrowup'])iy-=1;if(keys['s']||keys['arrowdown'])iy+=1;
+ if(joy.on){ix=joy.x;iy=joy.y}
+ const mag=Math.hypot(ix,iy);if(mag>1){ix/=mag;iy/=mag}
+ const running=keys['shift']||runBtn;
+ const speedMul=+document.getElementById('setSpeed').value/100;
+ if(S.inCar){const sp=430*speedMul;move(playerCar,ix*sp*dt,iy*sp*dt,26);if(mag>.1)playerCar.angle=Math.atan2(iy,ix);S.x=playerCar.x;S.y=playerCar.y;
+  if(S.mission===4&&Math.hypot(S.x-2420,S.y-1960)<220)addProg(1)}
+ else{const sp=(running&&S.en>2?330:195)*speedMul;move(S,ix*sp*dt,iy*sp*dt,16);
+  if(mag>.1){S.face=ix<-.2?-1:ix>.2?1:(S.face||1);S.walk=(S.walk||0)+dt*(running?13:9);
+   if(running)S.en=clamp(S.en-dt*7,0,100);else S.en=clamp(S.en+dt*2.5,0,100)}
+  else S.en=clamp(S.en+dt*5,0,100)}
+ if(S.en<=0){S.hp=clamp(S.hp-dt*2,5,100)}
+ // coins
+ coinsArr.forEach(c=>{if(!c.taken&&dist(S,c)<42){c.taken=true;S.coins+=5;S.score+=5;sCoin();toast('🪙 +৫ কয়েন!');if(S.mission===0)addProg(1);updateHUD()}});
+ // mission reach checks
+ if(S.mission===3&&Math.hypot(S.x-2120,S.y-1130)<180)addProg(1);
+ // NPC wander
+ npcs.forEach(n=>{n.t-=dt;if(n.t<=0){n.t=rnd(2,5);const a=rnd(0,6.28);n.vx=Math.cos(a)*rnd(0,42);n.vy=Math.sin(a)*rnd(0,42)}
+  const nx=n.x+n.vx*dt,ny=n.y+n.vy*dt;if(Math.hypot(nx-n.hx,ny-n.hy)<190&&!solidAt(nx,ny,14)){n.x=nx;n.y=ny}});
+ // traffic cars on city road y~1010/1230
+ cars.forEach(c=>{if(c.mine||c.parked)return;c.x+=c.vx*dt;if(c.x>3300)c.x=1880;if(c.x<1860)c.x=3280;
+  if(!S.inCar&&dist(S,c)<48){S.hp=clamp(S.hp-18,5,100);S.x+=c.vx>0?70:-70;toast('💥 গাড়ির ধাক্কা! সাবধানে রাস্তা পার হও');beep(140,.3,'sawtooth',.08);updateHUD()}});
+ cam.x=clamp(S.x-VW/2,0,Math.max(0,W-VW));cam.y=clamp(S.y-VH/2,0,Math.max(0,H-VH));
+ saveT+=dt;if(saveT>12){saveT=0;save(true);updateHUD()}
+}
+// ---------- Draw ----------
+function rr(x,y,w,h,r){ctx.beginPath();ctx.roundRect(x,y,w,h,r)}
+function draw(){
+ // grass with checker fields
+ ctx.fillStyle='#58a447';ctx.fillRect(0,0,VW,VH);
+ const gs=170,ox=-(cam.x%gs),oy=-(cam.y%gs);
+ for(let x=ox-gs;x<VW+gs;x+=gs)for(let y=oy-gs;y<VH+gs;y+=gs){const wx=Math.floor((x+cam.x)/gs),wy=Math.floor((y+cam.y)/gs);if((wx+wy)%2===0){ctx.fillStyle='rgba(255,235,120,.10)';ctx.fillRect(x,y,gs,gs)}}
+ ctx.save();ctx.translate(-cam.x,-cam.y);
+ // fields
+ ctx.fillStyle='#d9b84a';[[120,1050,520,300],[1050,2050,420,320],[1950,2150,700,260]].forEach(f=>{rr(f[0],f[1],f[2],f[3],24);ctx.fill()});
+ ctx.strokeStyle='rgba(120,90,20,.35)';ctx.lineWidth=3;
+ for(let i=0;i<40;i++){ctx.beginPath();ctx.moveTo(120,1050+i*8);ctx.lineTo(640,1050+i*8);ctx.stroke()}
+ // pond
+ ctx.fillStyle='#3fa7d6';ctx.beginPath();ctx.ellipse(420,2220,210,110,0,0,7);ctx.fill();
+ ctx.fillStyle='rgba(255,255,255,.35)';ctx.beginPath();ctx.ellipse(370,2190,90,34,-.4,0,7);ctx.fill();
+ // roads
+ ctx.fillStyle='#4a4a52';
+ ctx.fillRect(0,1100,W,150);ctx.fillRect(560,0,130,H);ctx.fillRect(2450,0,150,H);ctx.fillRect(1850,1900,1500,130);
+ ctx.strokeStyle='#ffd54f';ctx.lineWidth=5;ctx.setLineDash([34,26]);
+ [[0,1175,W,1175],[625,0,625,H],[2525,0,2525,H]].forEach(l=>{ctx.beginPath();ctx.moveTo(l[0],l[1]);ctx.lineTo(l[2],l[3]);ctx.stroke()});
+ ctx.setLineDash([]);
+ // river
+ const grd=ctx.createLinearGradient(1520,0,1780,0);grd.addColorStop(0,'#1b7fbf');grd.addColorStop(.5,'#35b6e8');grd.addColorStop(1,'#1b7fbf');
+ ctx.fillStyle=grd;ctx.fillRect(1520,0,260,H);
+ ctx.strokeStyle='rgba(255,255,255,.55)';ctx.lineWidth=3;
+ for(let i=0;i<26;i++){const y=(i*110+time*36)%H;ctx.beginPath();ctx.moveTo(1550+(i%4)*55,y);ctx.quadraticCurveTo(1580+(i%4)*55,y+14,1615+(i%4)*55,y);ctx.stroke()}
+ // bridge
+ ctx.fillStyle='#8d6e63';ctx.fillRect(1500,1085,300,180);
+ ctx.fillStyle='#6d4c41';for(let x=1510;x<1790;x+=36)ctx.fillRect(x,1085,10,180);
+ ctx.fillStyle='#fff';ctx.font='bold 20px sans-serif';ctx.textAlign='center';ctx.fillText('🌉 সেতু',1650,1065);
+ // buildings
+ buildings.forEach(b=>{ctx.fillStyle='rgba(0,0,0,.25)';rr(b.x+8,b.y+12,b.w,b.h,14);ctx.fill();
+  ctx.fillStyle=b.c;rr(b.x,b.y,b.w,b.h,14);ctx.fill();
+  ctx.fillStyle='rgba(160,40,40,.85)';ctx.beginPath();ctx.moveTo(b.x-6,b.y+8);ctx.lineTo(b.x+b.w/2,b.y-34);ctx.lineTo(b.x+b.w+6,b.y+8);ctx.closePath();ctx.fill();
+  ctx.fillStyle='rgba(255,255,255,.75)';for(let wx=b.x+18;wx<b.x+b.w-24;wx+=42)for(let wy=b.y+22;wy<b.y+b.h-28;wy+=44)ctx.fillRect(wx,wy,24,28);
+  ctx.font='30px sans-serif';ctx.fillText(b.icon,b.x+b.w/2,b.y+b.h/2+8);
+  ctx.fillStyle='#123';ctx.font='bold 16px sans-serif';ctx.fillText(b.label,b.x+b.w/2,b.y+b.h+22)});
+ // trees
+ trees.forEach(t=>{if(t.x<cam.x-60||t.x>cam.x+VW+60||t.y<cam.y-60||t.y>cam.y+VH+60)return;
+  ctx.fillStyle='#6d4c41';ctx.fillRect(t.x-4,t.y,8,18);
+  ctx.fillStyle='#1e7a34';ctx.beginPath();ctx.arc(t.x,t.y-8,t.r,0,7);ctx.fill();
+  ctx.fillStyle='#2fae4e';ctx.beginPath();ctx.arc(t.x-t.r*.35,t.y-t.r*.55,t.r*.62,0,7);ctx.fill()});
+ // package
+ if(pkg.state==='wait'){const bob=Math.sin(time*4)*5;ctx.font='38px sans-serif';ctx.fillText('📦',pkg.x,pkg.y+bob);ctx.fillStyle='#fff';ctx.font='bold 15px sans-serif';ctx.fillText('প্যাকেজ',pkg.x,pkg.y+34)}
+ // coins
+ coinsArr.forEach(c=>{if(c.taken)return;const bob=Math.sin(time*3+c.bob)*4;
+  ctx.fillStyle='#ffc400';ctx.beginPath();ctx.arc(c.x,c.y+bob,13,0,7);ctx.fill();
+  ctx.strokeStyle='#ff8f00';ctx.lineWidth=3;ctx.stroke();ctx.fillStyle='#7a4d00';ctx.font='bold 14px sans-serif';ctx.fillText('৳',c.x,c.y+bob+5)});
+ // NPCs
+ npcs.forEach(n=>{ctx.fillStyle='rgba(0,0,0,.3)';ctx.beginPath();ctx.ellipse(n.x,n.y+22,17,7,0,0,7);ctx.fill();
+  ctx.font='38px sans-serif';ctx.fillText(n.icon,n.x,n.y+14);
+  ctx.font='bold 13px sans-serif';ctx.fillStyle='rgba(0,0,0,.55)';const w=ctx.measureText(n.name).width+24;rr(n.x-w/2,n.y-52,w,22,11);ctx.fill();
+  ctx.fillStyle='#fff';ctx.fillText(n.name,n.x,n.y-36);
+  if(dist(S,n)<95){ctx.font='24px sans-serif';ctx.fillText('💬',n.x+26,n.y-34+Math.sin(time*5)*3)}});
+ // cars
+ cars.forEach(c=>{ctx.save();ctx.translate(c.x,c.y);ctx.rotate(c.angle||0);
+  ctx.fillStyle='rgba(0,0,0,.3)';rr(-38,-16,80,40,12);ctx.fill();
+  ctx.fillStyle=c.c;rr(-42,-22,84,44,13);ctx.fill();
+  ctx.fillStyle='#b3e5fc';rr(-18,-17,38,34,8);ctx.fill();
+  ctx.fillStyle='#222';[[-28,-24],[28,-24],[-28,16],[28,16]].forEach(w=>{ctx.beginPath();ctx.arc(w[0],w[1]+4,9,0,7);ctx.fill()});
+  ctx.fillStyle='#fff9c4';ctx.fillRect(38,-16,6,10);ctx.fillRect(38,6,6,10);ctx.restore();
+  if(c.mine&&!S.inCar){ctx.font='22px sans-serif';ctx.fillText('🚗',c.x,c.y-42+Math.sin(time*4)*3)}});
+ // player
+ if(!S.inCar){const bob=Math.abs(Math.sin(S.walk||0))*5;
+  ctx.fillStyle='rgba(0,0,0,.35)';ctx.beginPath();ctx.ellipse(S.x,S.y+24,18,7,0,0,7);ctx.fill();
+  ctx.save();ctx.translate(S.x,S.y-bob);ctx.scale(S.face||1,1);
+  ctx.fillStyle='#1565c0';rr(-13,-6,26,30,9);ctx.fill(); // body
+  ctx.fillStyle='#ffcc9e';ctx.beginPath();ctx.arc(0,-20,14,0,7);ctx.fill(); // head
+  ctx.fillStyle='#263238';ctx.beginPath();ctx.arc(0,-26,14,Math.PI,0);ctx.fill(); // hair
+  ctx.fillStyle='#00695c';rr(-15,20,12,16,5);ctx.fill();rr(3,20,12,16,5);ctx.fill(); // legs
+  ctx.fillStyle='#ffcc9e';rr(11,-4,9,22,5);ctx.fill();rr(-20,-4,9,22,5);ctx.fill();
+  ctx.restore();
+  ctx.font='20px sans-serif';ctx.fillText('⭐',S.x,S.y-52+Math.sin(time*4)*3);
+  if(pkg.state==='carry')ctx.fillText('📦',S.x+24,S.y-28)}
+ ctx.restore();
+ // mission arrow
+ const tgt=missionTarget();
+ if(tgt&&playing){const dx=tgt.x-S.x,dy=tgt.y-S.y,d=Math.hypot(dx,dy);
+  if(d>130){const a=Math.atan2(dy,dx),ax=clamp(S.x-cam.x+Math.cos(a)*120,50,VW-50),ay=clamp(S.y-cam.y+Math.sin(a)*120,110,VH-170);
+   ctx.save();ctx.translate(ax,ay);ctx.rotate(a);ctx.fillStyle='#ffc400';ctx.beginPath();ctx.moveTo(24,0);ctx.lineTo(-14,-14);ctx.lineTo(-6,0);ctx.lineTo(-14,14);ctx.closePath();ctx.fill();ctx.restore();
+   ctx.fillStyle='#fff';ctx.font='bold 13px sans-serif';ctx.textAlign='center';ctx.fillText(Math.round(d/10)+'m',ax,ay+34)}}
+ // day/night tint
+ const hrs=(S.day*24+6)%24;let dark=0;
+ if(hrs>=19||hrs<5)dark=.48;else if(hrs>=17)dark=.28;else if(hrs<7)dark=.18;
+ if(dark){ctx.fillStyle='rgba(8,12,48,'+dark+')';ctx.fillRect(0,0,VW,VH);
+  ctx.fillStyle='rgba(255,240,180,.16)';ctx.beginPath();ctx.arc(S.x-cam.x,S.y-cam.y,150,0,7);ctx.fill()}
+ if(hrs>=17&&hrs<19){ctx.fillStyle='rgba(255,120,40,.12)';ctx.fillRect(0,0,VW,VH)}
+ // rain
+ if(S.rain){ctx.strokeStyle='rgba(180,220,255,.65)';ctx.lineWidth=2;ctx.beginPath();
+  for(let i=0;i<130;i++){const x=(i*97+time*520)%VW,y=(i*61+time*760)%VH;ctx.moveTo(x,y);ctx.lineTo(x-7,y+22)}ctx.stroke();
+  ctx.fillStyle='rgba(40,60,90,.18)';ctx.fillRect(0,0,VW,VH)}
+ drawMinimap();
+}
+function drawMinimap(){const sx=256/W,sy=192/H;
+ mmx.fillStyle='#3d8b37';mmx.fillRect(0,0,256,192);
+ mmx.fillStyle='#35b6e8';mmx.fillRect(1520*sx,0,260*sx,192);
+ mmx.fillStyle='#555';mmx.fillRect(0,1100*sy,256,150*sy);
+ mmx.fillStyle='#fff';buildings.forEach(b=>mmx.fillRect(b.x*sx,b.y*sy,Math.max(3,b.w*sx),Math.max(3,b.h*sy)));
+ mmx.fillStyle='#ffc400';coinsArr.forEach(c=>{if(!c.taken)mmx.fillRect(c.x*sx-1,c.y*sy-1,3,3)});
+ mmx.fillStyle='#ff5722';mmx.beginPath();mmx.arc(playerCar.x*sx,playerCar.y*sy,5,0,7);mmx.fill();
+ const tgt=missionTarget();if(tgt){mmx.fillStyle='#ffeb3b';mmx.beginPath();mmx.arc(tgt.x*sx,tgt.y*sy,6+Math.sin(time*5)*2,0,7);mmx.fill()}
+ mmx.fillStyle='#fff';mmx.strokeStyle='#000';mmx.beginPath();mmx.arc(S.x*sx,S.y*sy,6,0,7);mmx.fill();mmx.stroke()}
+function loop(now){const dt=Math.min(.033,(now-last)/1000);last=now;
+ if(playing&&!paused)update(dt);else time+=dt;
+ draw();requestAnimationFrame(loop)}
+updateHUD();requestAnimationFrame(loop);
+if(location.search.includes('play'))start(false);
+</script></body></html>
