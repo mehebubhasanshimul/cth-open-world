@@ -124,3 +124,33 @@ Chrome / Edge / Samsung Internet (Android), Chrome / Firefox / Safari (desktop, 
 - ✅ Versioned save v2, 2D fallback HTTP 200
 - ⚠️ Headless FPS (20–36, swiftshader) ফোনের পারফরম্যান্স নয় — আসল ডিভাইস NOT TESTED
 
+
+## 🧪 PACK 7 — Physics/Gravity + Camera + Bug fixes (2026-12-16)
+### Physics
+- একই gravity (21 m/s²-স্টাইল) সবকিছুতে: চরিত্র, গ্রেনেড, রকেট, পড়ন্ত বাক্স/ব্যারেল, নকব্যাক
+- লাফ: variable height (চেপে ধরলে 1.53m, ট্যাপে 0.97m — QA মাপা), coyote time, jump buffer, landing impact; উঁচু থেকে পড়লে fall damage (impact >13)
+- Slope/ground height: সেতুর র‍্যাম্প + বান্দরবান পাহাড় বেয়ে ওঠা যায়; ঢালে গতি কমে/বাড়ে
+- পানি: নদী/পুকুর/হাওর/সমুদ্রে সাঁতার (buoyancy, ধীর গতি), নৌকায় ঢেউয়ের buoyancy + pitch/roll, নদীর স্রোত
+- যানবাহন: acceleration/braking/reverse আলাদা, rolling friction + drag, lateral grip/drift, Space handbrake (মাটির যান), steering গতি-নির্ভর, ধাক্কায় গতি কমা + crash damage, substep collision (দ্রুত গতিতে দেয়াল ভেদ নয়)
+- হেলিকপ্টার: lift/hover/descent, auto-hover, hard-landing damage · জেট: রানওয়ে গতি → lift → takeoff, গতি কমলে stall sink + সতর্কতা, landing damage
+- গ্রেনেড: আসল projectile arc, বাউন্স, 1.7s fuse, বিস্ফোরণ + নকব্যাক · রকেট: thrust + gravity arc, impact বিস্ফোরণ
+- Fixed timestep (1/60 accumulator, delta clamp 0.15s, max 8 step) — ফ্রেমরেট যাই হোক physics একই
+### Camera
+- Yaw 360° wrap, pitch -0.45..1.45 (উপরে তাকানো থেকে প্রায় top-down), gimbal flip/stuck নেই, smoothed target
+- Touch drag সবদিকে, joystick+camera multitouch একসাথে, pinch zoom, wheel zoom
+- Vehicle camera: গতিতে নিজে পেছনে ঘোরে (drag করলে ছেড়ে দেয়) · Interior (ক্যাফে/ক্লাব) camera ease-in/out, drag-এর সাথে লড়াই নয়
+- Camera building-occlusion pull-in, মাটির নিচে যায় না; fullscreen/orientation/visualViewport resize
+### Bug fixes
+- 🎙️ Final mission voice ("সব মিশন শেষ!") এখন শুধু মিশন ২২ শেষ হলেই বাজে (আগে প্রতি মিশনে বাজত — braces bug)
+- ✈️ জেট takeoff bug fix (airborne threshold) + রানওয়ে থেকে গাছ/তালগাছ সরানো (বাধা ছিল)
+- 🖥️ WebGL/3D লোড ব্যর্থ হলে সুন্দর fallback card: 2D গেম বাটন + Retry + টিপস; লোড টাইমআউট 40s
+- 💾 Save load clamp (coins/hp/mission), fast-travel camera/velocity reset
+- ⚡ Shadow map প্রতি ২ ফ্রেমে update, diagnostics-এ geometry/texture memory; `vercel.json` cache headers (Three.js 1 দিন cache, index no-cache)
+### QA (headless Chromium swiftshader, deterministic physics stepping)
+- ✅ Jump held 1.53m / tap 0.97m, landing; fall damage HP 100→72; swim; hill slope height
+- ✅ Car accel/brake; heli lift/hover/descent; jet takeoff y≈42, stall → landing; boat buoyancy
+- ✅ Grenade arc/bounce/explode; rocket arc/impact; props fall/settle/knockback
+- ✅ Camera drag সবদিকে, pitch clamp, yaw wrap, multitouch, interior, vehicle auto-align
+- ✅ Mission voice: মিশন ১-এ final voice নেই, ২২-এ আছে · Map 64/64 unique, নরসিংদী (27,-73) search+fast travel
+- ✅ সব ৭৮টা UI বাটন click — error ০ · Save→reload→load (coins/mission/position ঠিক) · Fallback card + 2D page HTTP 200
+- ⚠️ আসল ফোনে টেস্ট: **NOT TESTED** — headless FPS ফোনের পারফরম্যান্স নয়। ফোনে: রিলোড/ক্যাশ ক্লিয়ার → **Low + landscape ফুলস্ক্রিন** প্রথমে, smooth হলে Medium।
