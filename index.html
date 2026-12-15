@@ -107,6 +107,8 @@ body.lefty #btns{right:auto;left:calc(18px + env(safe-area-inset-left))}
  <div class="setRow"><label>🕹️ জয়স্টিক সংবেদনশীলতা <b id="joySensVal"></b></label><input id="setJoySens" type="range" min="0.6" max="1.8" step="0.05"></div>
  <div class="setRow"><label>🎯 জয়স্টিক ডেডজোন <b id="deadVal"></b></label><input id="setDead" type="range" min="0.02" max="0.3" step="0.01"></div>
  <div class="setRow"><label>🎥 ক্যামেরা সংবেদনশীলতা <b id="camSensVal"></b></label><input id="setCamSens" type="range" min="0.5" max="2" step="0.05"></div>
+ <div class="setRow"><label>👁️ HUD স্বচ্ছতা <b id="hudOpVal"></b></label><input id="setHudOp" type="range" min="0.35" max="1" step="0.05"></div>
+ <div class="setRow"><label>🔍 HUD আকার <b id="hudScaleVal"></b></label><input id="setHudScale" type="range" min="0.75" max="1.3" step="0.05"></div>
  <div class="setRow"><label>↕️ ক্যামেরা উল্টো (Invert Y)</label><input id="setInvert" type="checkbox"></div>
  <div class="setRow"><label>🎮 কন্ট্রোল লেআউট</label><select id="setLayout"><option value="right">ডানহাতি</option><option value="left">বামহাতি</option></select></div>
  <div class="setRow"><label>🌦️ আবহাওয়া</label><select id="setWeather"><option value="sunny">☀️ রোদ</option><option value="rain">🌧️ বৃষ্টি</option><option value="snow">❄️ শীত</option></select></div>
@@ -121,7 +123,7 @@ body.lefty #btns{right:auto;left:calc(18px + env(safe-area-inset-left))}
  <div id="mapResults"></div>
  <div class="row"><button class="closeOv">বন্ধ করো</button></div></div></div>
 <div class="overlay" id="guideOv"><div class="box"><h2>❓ গাইড</h2>
- <p>🏃 চলা: WASD / তীর / জয়স্টিক<br>⚡ দৌড়: Shift বা 🏃 বাটন · ⬆️ লাফ: Space<br>✋ কথা/কাজ: E বাটন (NPC, দোকান, মাছ ধরা 🎣 পুকুরঘাটে, ক্রিকেট 🏏 মাঠে, চায়ের কাজ ☕, ডেলিভারি 📦 বোর্ডে)<br>🚗 যানবাহন: গাড়ি/রিকশা/CNG/নৌকার কাছে F — আবার F চাপলে নামবে<br>👮 মানুষ/গাড়িতে ধাক্কা দিলে পুলিশ তাড়া করবে, জরিমানা হবে!<br>🚉 দক্ষিণে রেলস্টেশন, পশ্চিমে হাট, পূর্বে ক্রিকেট মাঠ, দক্ষিণ-পশ্চিমে সেনা বিমান ঘাঁটি<br>💚 নীলার সাথে কথা বললে সে তোমার সাথে ঘুরবে<br>🔫 অস্ত্র: Q = বদলাও, X/🎯 = ফায়ার, R = রিলোড (শুটিং রেঞ্জে টার্গেট মারো)<br>🚁 হেলিকপ্টার/জেট: F = ওঠো, Space/⬆️ = উপরে, Shift/🏃 = নিচে<br>🗣️ বাংলা ভয়েস: উপরের বাটনে অন/অফ<br>🧎 বসো: Z / 🧎 বাটন · 📍 পিন: 📍 বাটন বা মিনিম্যাপে ট্যাপ, গোলাপি তীর অনুসরণ করো<br>🚌 সব যান: বাস, লেগুনা, ট্রাফিকের গাড়ি/CNG/রিকশা/নৌকা, ট্রেনেও ওঠা যায় — কাছে গেলে প্রম্পট আসবে, F চাপো<br>🗺️ বড় ম্যাপ: কক্সবাজার, সুন্দরবন, বান্দরবান, বন্দর, বিশ্ববিদ্যালয়, চা বাগান, হাওর<br>🖱️ ক্যামেরা: স্ক্রিন ড্র্যাগ করো, স্ক্রল = জুম<br>🎯 হলুদ তীর + মিনিম্যাপের সোনালি বিন্দু = মিশনের জায়গা<br>🌦️ উপরের বাটনে আবহাওয়া বদলাও: রোদ / বৃষ্টি / শীতের কুয়াশা-তুষার<br>📯 হর্ন: H বাটন বা 📯 বাটন<br>🪙 কয়েন জমাও, বাজারে খাবার কিনে শক্তি বাড়াও<br>💻 সাইবার ক্যাফে (শহরে): ভেতরে ঢুকে কম্পিউটারে E = পাসওয়ার্ড/ফিশিং/2FA পাঠ + কুইজ<br>🎧 নাইট ক্লাব: ড্যান্স ফ্লোরে E = নাচের মিনি-গেম, জুস বার<br>🧡 বন্ধু রাফি (চায়ের দোকানের কাছে): E চাপলে সাথে ঘুরবে<br>👤 প্রোফাইল: লেভেল/XP, অ্যাচিভমেন্ট, দৈনিক পুরস্কার, পোশাক<br>💾 অগ্রগতি নিজে নিজে সেভ হয়</p>
+ <p>🏃 চলা: WASD / তীর / জয়স্টিক<br>⚡ দৌড়: Shift বা 🏃 বাটন · ⬆️ লাফ: Space<br>✋ কথা/কাজ: E বাটন (NPC, দোকান, মাছ ধরা 🎣 পুকুরঘাটে, ক্রিকেট 🏏 মাঠে, চায়ের কাজ ☕, ডেলিভারি 📦 বোর্ডে)<br>🚗 যানবাহন: গাড়ি/রিকশা/CNG/নৌকার কাছে F — আবার F চাপলে নামবে<br>👮 মানুষ/গাড়িতে ধাক্কা দিলে পুলিশ তাড়া করবে, জরিমানা হবে!<br>🚉 দক্ষিণে রেলস্টেশন, পশ্চিমে হাট, পূর্বে ক্রিকেট মাঠ, দক্ষিণ-পশ্চিমে সেনা বিমান ঘাঁটি<br>💚 নীলার সাথে কথা বললে সে তোমার সাথে ঘুরবে<br>🔫 অস্ত্র: Q = বদলাও, X/🎯 = ফায়ার, R = রিলোড (শুটিং রেঞ্জে টার্গেট মারো)<br>🚁 হেলিকপ্টার/জেট: F = ওঠো, Space/⬆️ = উপরে, Shift/🏃 = নিচে<br>🗣️ বাংলা ভয়েস: উপরের বাটনে অন/অফ<br>🧎 বসো: Z / 🧎 বাটন · 📍 পিন: 📍 বাটন বা মিনিম্যাপে ট্যাপ, গোলাপি তীর অনুসরণ করো<br>🚌 সব যান: বাস, লেগুনা, ট্রাফিকের গাড়ি/CNG/রিকশা/নৌকা, ট্রেনেও ওঠা যায় — কাছে গেলে প্রম্পট আসবে, F চাপো<br>🗺️ বড় ম্যাপ: কক্সবাজার, সুন্দরবন, বান্দরবান, বন্দর, বিশ্ববিদ্যালয়, চা বাগান, হাওর<br>🖱️ ক্যামেরা: স্ক্রিন ড্র্যাগ করো, স্ক্রল = জুম<br>🎯 হলুদ তীর + মিনিম্যাপের সোনালি বিন্দু = মিশনের জায়গা<br>🌦️ উপরের বাটনে আবহাওয়া বদলাও: রোদ / বৃষ্টি / শীতের কুয়াশা-তুষার<br>📯 হর্ন: H বাটন বা 📯 বাটন<br>🪙 কয়েন জমাও, বাজারে খাবার কিনে শক্তি বাড়াও<br>💻 সাইবার ক্যাফে (শহরে): ভেতরে ঢুকে কম্পিউটারে E = পাসওয়ার্ড/ফিশিং/2FA পাঠ + কুইজ<br>🎧 নাইট ক্লাব: ড্যান্স ফ্লোরে E = নাচের মিনি-গেম, জুস বার<br>🧡 বন্ধু রাফি (চায়ের দোকানের কাছে): E চাপলে সাথে ঘুরবে<br>👤 প্রোফাইল: লেভেল/XP, অ্যাচিভমেন্ট, দৈনিক পুরস্কার, পোশাক<br>🎛️ কন্ট্রোল সাজাও: উপরের 🎛️ বাটন — বাটন ড্র্যাগ, আকার/স্বচ্ছতা, প্রিসেট ১/২ সেভ<br>💾 অগ্রগতি নিজে নিজে সেভ হয়</p>
  <div class="row"><button class="closeOv">বন্ধ করো</button></div></div></div>
 <div class="overlay" id="miniOv"><div class="box"><h2 id="miniTitle">🎮 মিনি-গেম</h2>
  <p id="miniText"></p>
@@ -1711,7 +1713,7 @@ canvas.addEventListener('pointermove',e=>{if(!camPtrs.has(e.pointerId))return;ca
   if(pinchD>0)camDist=clamp(camDist*pinchD/Math.max(d,1),7,26);pinchD=d;dragging={id:e.pointerId,x:e.clientX,y:e.clientY};return;}
  if(!dragging||e.pointerId!==dragging.id)return;
  const cs=0.0052*S.settings.camSens;
- camYaw-=(e.clientX-dragging.x)*cs;camPitch=clamp(camPitch+(e.clientY-dragging.y)*cs*0.8*(S.settings.invertY?-1:1),0.08,1.25);
+ camYaw-=(e.clientX-dragging.x)*cs;camPitch=clamp(camPitch+(e.clientY-dragging.y)*cs*0.8*(S.settings.invertY?-1:1),-0.02,1.35);
  dragging.x=e.clientX;dragging.y=e.clientY;});
 const endDrag=e=>{camPtrs.delete(e.pointerId);pinchD=0;if(dragging&&e.pointerId===dragging.id)dragging=null;};
 canvas.addEventListener('pointerup',endDrag);canvas.addEventListener('pointercancel',endDrag);
@@ -2772,9 +2774,234 @@ playerMesh.position.copy(player.pos);playerMesh.rotation.y=player.yaw;
 camera.position.set(player.pos.x,7.5,player.pos.z+14);camTarget.set(player.pos.x,2.1,player.pos.z);
 camYaw=player.yaw+Math.PI;
 updateHUD();drawMinimap(0);
+
+// ---------- 🎮 PACK 4: reference-style HUD layout (original icons) ----------
+S.settings.hudOpacity=S.settings.hudOpacity??0.92;S.settings.hudScale=S.settings.hudScale??1;
+S.medkits=S.medkits??3;S.grenades=S.grenades??3;
+try{const d=JSON.parse(localStorage.getItem('cth3d')||'{}');S.medkits=d.medkits??3;S.grenades=d.grenades??3;}catch(e){}
+const _save4=save;save=function(){_save4();try{const d=JSON.parse(localStorage.getItem('cth3d')||'{}');
+ Object.assign(d,{medkits:S.medkits,grenades:S.grenades});localStorage.setItem('cth3d',JSON.stringify(d));}catch(e){}};
+{const st=document.createElement('style');st.textContent=`
+:root{--hudOp:.92;--hudScale:1}
+#top{pointer-events:none}
+#top>.card:first-child{display:none}
+#stats{position:fixed;top:calc(8px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);text-align:center;padding:6px 18px;border-radius:99px;font-size:15px;opacity:var(--hudOp)}
+#stats #loc,#stats #levelHud,#stats #speed{display:none}
+#menuBtns{top:calc(52px + env(safe-area-inset-top))}
+#minimap{left:calc(10px + env(safe-area-inset-left));right:auto;top:calc(10px + env(safe-area-inset-top));width:172px;height:132px;border-radius:10px;opacity:var(--hudOp)}
+#mission{left:calc(10px + env(safe-area-inset-left));top:calc(196px + env(safe-area-inset-top));max-width:230px;padding:7px 11px;font-size:12px;opacity:var(--hudOp)}
+#teamBars{position:fixed;left:calc(12px + env(safe-area-inset-left));top:calc(148px + env(safe-area-inset-top));z-index:6;width:150px;font-size:11px;font-weight:800;text-shadow:0 1px 3px #000;opacity:var(--hudOp);pointer-events:none}
+#teamBars .trow{display:flex;align-items:center;gap:6px;margin:3px 0}
+#teamBars .tbar{flex:1;height:7px;background:rgba(0,0,0,.45);border-radius:99px;overflow:hidden}
+#teamBars .tbar i{display:block;height:100%;background:linear-gradient(90deg,#00e676,#aeea00)}
+#weaponBox{position:fixed;right:calc(10px + env(safe-area-inset-right));top:calc(10px + env(safe-area-inset-top));z-index:6;text-align:right;opacity:var(--hudOp)}
+#weaponBox .ammo{font-size:30px;font-weight:900;text-shadow:0 2px 6px #000;line-height:1}
+#weaponBox .wname{font-size:13px;font-weight:800;background:rgba(7,26,37,.82);border:1px solid rgba(174,243,197,.45);border-radius:10px;padding:5px 10px;margin-top:4px}
+#weaponSlots{display:flex;gap:6px;justify-content:flex-end;margin-top:6px}
+#weaponSlots button{width:58px;height:44px;border-radius:10px;font-size:20px;padding:0;background:rgba(7,26,37,.82);border:2px solid rgba(255,255,255,.35)}
+#weaponSlots button.sel{border-color:#ffc400;background:rgba(120,80,0,.85)}
+#crosshair{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:6;width:34px;height:34px;pointer-events:none;opacity:.9}
+#crosshair:before,#crosshair:after{content:'';position:absolute;background:#fff;box-shadow:0 0 4px #000}
+#crosshair:before{left:16px;top:0;width:2px;height:34px}
+#crosshair:after{top:16px;left:0;height:2px;width:34px}
+#crosshair i{position:absolute;left:11px;top:11px;width:12px;height:12px;border:2px solid #fff;border-radius:50%;box-shadow:0 0 4px #000}
+#bottomBars{position:fixed;left:50%;bottom:calc(10px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:6;width:min(340px,44vw);font-size:11px;font-weight:900;text-shadow:0 1px 3px #000;opacity:var(--hudOp);pointer-events:none}
+#bottomBars .brow{display:flex;align-items:center;gap:7px;margin:3px 0}
+#bottomBars .bbar{flex:1;height:10px;background:rgba(0,0,0,.5);border-radius:99px;overflow:hidden;border:1px solid rgba(255,255,255,.35)}
+#bottomBars .bbar i{display:block;height:100%;transition:width .25s}
+#epBar i{background:linear-gradient(90deg,#29b6f6,#80deea)}#hpBar i{background:linear-gradient(90deg,#ff3355,#ff7a59)}
+#ffRight{position:fixed;right:calc(14px + env(safe-area-inset-right));bottom:calc(18px + env(safe-area-inset-bottom));z-index:7;width:210px;height:250px;transform:scale(var(--hudScale));transform-origin:bottom right}
+#ffRight button{position:absolute;border-radius:50%;padding:0;border:2px solid rgba(255,255,255,.5);background:rgba(20,30,40,.55);font-size:23px;opacity:var(--hudOp)}
+#btnFire{right:52px;bottom:62px;width:104px!important;height:104px!important;font-size:44px!important;background:radial-gradient(circle at 35% 30%,rgba(255,120,90,.85),rgba(200,30,30,.75))!important}
+#btnJump{right:8px;bottom:150px;width:62px;height:62px}
+#btnCrouch{right:0;bottom:78px;width:56px;height:56px}
+#btnProne{right:14px;bottom:8px;width:56px;height:56px}
+#btnRun{right:128px;bottom:168px;width:58px;height:58px}
+#btnAct{right:158px;bottom:96px;width:58px;height:58px}
+#btnCar{right:150px;bottom:24px;width:56px;height:56px}
+#btnWeapon{display:none}
+#btnPin{right:82px;bottom:196px;width:48px;height:48px;font-size:19px!important}
+#btnGrenade{right:170px;bottom:170px;width:52px;height:52px}
+#btnFlag{right:196px;bottom:250px;width:48px;height:48px;font-size:19px!important}
+#ffLeft{position:fixed;left:calc(16px + env(safe-area-inset-left));bottom:calc(170px + env(safe-area-inset-bottom));z-index:7;display:flex;flex-direction:column;gap:10px;transform:scale(var(--hudScale));transform-origin:bottom left}
+#ffLeft button{width:58px;height:58px;border-radius:50%;font-size:24px;padding:0;border:2px solid rgba(255,255,255,.5);background:rgba(20,30,40,.55);opacity:var(--hudOp)}
+#ffLeft .cnt{font-size:11px;display:block;line-height:1}
+#joy{width:138px;height:138px;opacity:var(--hudOp);transform:scale(var(--hudScale));transform-origin:bottom left}
+#stick{left:44px;top:44px}
+body.lefty #ffRight{right:auto;left:calc(14px + env(safe-area-inset-left));transform-origin:bottom left}
+body.lefty #ffLeft{left:auto;right:calc(16px + env(safe-area-inset-right));transform-origin:bottom right}
+@media(max-width:640px){#minimap{width:118px;height:92px}#teamBars{top:calc(108px + env(safe-area-inset-top));width:112px}#mission{top:calc(150px + env(safe-area-inset-top));max-width:44vw}#weaponBox .ammo{font-size:22px}#ffRight{width:180px;height:220px}#btnFire{width:88px!important;height:88px!important}}
+@media(max-height:500px){#minimap{width:132px;height:100px}#teamBars{top:calc(116px + env(safe-area-inset-top))}#mission{display:none}#menuBtns{top:calc(8px + env(safe-area-inset-top))}#stats{top:calc(46px + env(safe-area-inset-top))}}
+`;document.head.appendChild(st);}
+let proneOn=false;
+{const mk=(id,html,parent)=>{const d=document.createElement('div');d.id=id;d.innerHTML=html;document.body.appendChild(d);return d;};
+ mk('teamBars',`<div class="trow"><span>🧍 তুমি</span><div class="tbar"><i id="teamHp" style="width:100%"></i></div></div>
+ <div class="trow"><span>💚 নীলা</span><div class="tbar"><i id="teamGf" style="width:100%"></i></div></div>
+ <div class="trow"><span>🧡 রাফি</span><div class="tbar"><i id="teamFriend" style="width:100%"></i></div></div>`);
+ mk('weaponBox',`<div class="ammo" id="ammoBig">∞</div><div class="wname" id="weaponName">🔪 ছুরি</div>
+ <div id="weaponSlots"><button data-w="knife" title="ছুরি (1)">🔪</button><button data-w="gun" title="মেশিনগান (2)">🔫</button><button data-w="rocket" title="রকেট (3)">🚀</button></div>`);
+ mk('crosshair','<i></i>');
+ mk('bottomBars',`<div class="brow"><span>EP</span><div class="bbar" id="epBar"><i style="width:100%"></i></div><span id="epNum">100</span></div>
+ <div class="brow"><span>HP</span><div class="bbar" id="hpBar"><i style="width:100%"></i></div><span id="hpNum">100</span></div>`);
+ const right=document.createElement('div');right.id='ffRight';document.body.appendChild(right);
+ for(const id of['btnFire','btnJump','btnCrouch','btnRun','btnAct','btnCar','btnWeapon','btnPin']){const b=$(id);if(b)right.appendChild(b);}
+ $('btnFire').textContent='💥';
+ const prone=document.createElement('button');prone.id='btnProne';prone.title='শুয়ে পড়ো (V)';prone.textContent='🛌';right.appendChild(prone);
+ const gren=document.createElement('button');gren.id='btnGrenade';gren.title='গ্রেনেড (G)';gren.textContent='💣';right.appendChild(gren);
+ const flag=document.createElement('button');flag.id='btnFlag';flag.title='পতাকা/পিন';flag.textContent='🚩';right.appendChild(flag);
+ const left=document.createElement('div');left.id='ffLeft';document.body.appendChild(left);
+ left.innerHTML=`<button id="btnBag" title="ব্যাগ/প্রোফাইল">🎒</button><button id="btnMed" title="মেডকিট">🩹<span class="cnt" id="medCnt">×3</span></button>`;
+ $('btnBag').onclick=()=>{renderProfile();showOv('profileOv');sClick();};
+ $('btnMed').onclick=useMedkit;
+ prone.addEventListener('pointerdown',e=>{e.preventDefault();toggleProne();});
+ gren.addEventListener('pointerdown',e=>{e.preventDefault();throwGrenade();});
+ flag.addEventListener('click',()=>addPin(player.pos.x,player.pos.z));
+ document.querySelectorAll('#weaponSlots button').forEach(b=>b.onclick=()=>setWeapon(b.dataset.w));
+ addEventListener('keydown',e=>{if(!S.started||S.paused)return;
+  if(e.code==='KeyV')toggleProne();if(e.code==='KeyG')throwGrenade();if(e.code==='KeyB')useMedkit();});
+}
+function toggleProne(){if(S.inCar)return;proneOn=!proneOn;if(proneOn)crouchOn=false;
+ $('btnProne').classList.toggle('sel',proneOn);toast(proneOn?'🛌 শুয়ে আছো (prone)':'🧍 দাঁড়ালে');}
+function useMedkit(){if(S.hp>=100){toast('❤️ HP পুরো আছে');return;}
+ if(S.medkits<=0){toast('🩹 মেডকিট শেষ! বাজারের দোকানে ওষুধ কেনো');return;}
+ S.medkits--;S.hp=clamp(S.hp+50,0,100);beep(740,0.18,'triangle',0.13);
+ toast(`🩹 মেডকিট ব্যবহার — HP ${Math.round(S.hp)} (বাকি ${S.medkits})`);updateHUD();save();}
+function throwGrenade(){if(!S.started||S.paused||S.inCar)return;
+ if(S.grenades<=0){toast('💣 গ্রেনেড শেষ!');return;}
+ S.grenades--;beep(300,0.2,'square',0.1,500);
+ const fx=-Math.sin(camYaw),fz=-Math.cos(camYaw);
+ const tx=player.pos.x+fx*13,tz=player.pos.z+fz*13;
+ toast(`💣 গ্রেনেড ছুড়লে! (বাকি ${S.grenades})`);
+ setTimeout(()=>{beep(70,0.5,'sawtooth',0.2,-40);
+  for(const t of targets){if(t.alive&&Math.hypot(t.mesh.position.x-tx,t.mesh.position.z-tz)<7)hitTarget(t,true);}
+  toast('💥 বুম!');updateHUD();},650);
+ updateHUD();save();}
+const _hud4=updateHUD;
+updateHUD=function(){_hud4();
+ $('ammoBig').textContent=S.weapon==='knife'?'∞':S.ammo[S.weapon]+' / '+(S.weapon==='gun'?30:6);
+ $('weaponName').textContent=WEAPONS[S.weapon].label;
+ document.querySelectorAll('#weaponSlots button').forEach(b=>b.classList.toggle('sel',b.dataset.w===S.weapon));
+ $('hpBar').firstElementChild.style.width=clamp(S.hp,0,100)+'%';
+ $('epBar').firstElementChild.style.width=clamp(S.en,0,100)+'%';
+ $('hpNum').textContent=Math.round(S.hp);$('epNum').textContent=Math.round(S.en);
+ $('teamHp').style.width=clamp(S.hp,0,100)+'%';
+ $('teamGf').style.width=(gf.following?100:45)+'%';
+ $('teamFriend').style.width=(friend.following?100:45)+'%';
+ $('medCnt').textContent='×'+S.medkits;
+ const gb=$('btnGrenade');if(gb)gb.title='গ্রেনেড (G) ×'+S.grenades;};
+function applyHudSettings(){
+ document.documentElement.style.setProperty('--hudOp',S.settings.hudOpacity);
+ document.documentElement.style.setProperty('--hudScale',S.settings.hudScale);
+ const o=$('setHudOp'),sc=$('setHudScale');
+ if(o){o.value=S.settings.hudOpacity;$('hudOpVal').textContent=Math.round(S.settings.hudOpacity*100)+'%';}
+ if(sc){sc.value=S.settings.hudScale;$('hudScaleVal').textContent=S.settings.hudScale.toFixed(2)+'×';}}
+$('setHudOp').oninput=e=>{S.settings.hudOpacity=parseFloat(e.target.value);applyHudSettings();save();};
+$('setHudScale').oninput=e=>{S.settings.hudScale=parseFloat(e.target.value);applyHudSettings();save();};
+const _sync4=syncSettingsUI;syncSettingsUI=function(){_sync4();applyHudSettings();};
+applyHudSettings();
+// prone pose + slow move, vehicle HUD hide, crosshair only on foot
+const _input4=inputVec;
+inputVec=function(){const v=_input4();if(proneOn&&!S.inCar){v.x*=0.3;v.y*=0.3;v.mag*=0.3;}return v;};
+setInterval(()=>{const r=$('ffRight'),l=$('ffLeft'),c=$('crosshair');
+ if(r)r.style.display=(S.started&&!S.inCar)?'block':'none';
+ if(l)l.style.display=S.started?'flex':'none';
+ if(c)c.style.display=(S.started&&!S.inCar)?'block':'none';
+ if(proneOn&&player.onGround){playerMesh.scale.y=0.42;playerMesh.rotation.x=0.9;}
+ else if(!crouchOn){playerMesh.scale.y=1.07;playerMesh.rotation.x=0;}
+},120);
+updateHUD();
+
+
+// ---------- 🎛️ PACK 5: HUD custom editor ----------
+{const st=document.createElement('style');st.textContent=`
+#stats #weaponHud{display:none}
+#ffLeft{bottom:calc(196px + env(safe-area-inset-bottom))}
+@media(max-width:640px){#menuBtns{top:calc(104px + env(safe-area-inset-top));bottom:auto;left:50%;transform:translateX(-50%);flex-wrap:nowrap;max-width:98vw;overflow-x:auto}
+#menuBtns button{padding:5px 7px;font-size:12px;flex:0 0 auto}
+#stats{font-size:12px;padding:5px 12px;max-width:52vw}
+#ffLeft{bottom:calc(210px + env(safe-area-inset-bottom))}}
+#hudEditor{position:fixed;left:50%;top:calc(8px + env(safe-area-inset-top));transform:translateX(-50%);z-index:40;display:none;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;max-width:98vw;background:rgba(5,20,28,.94);border:2px solid #ffc400;border-radius:18px;padding:10px 12px;font-weight:800;font-size:13px}
+#hudEditor button{padding:8px 12px;font-size:13px}
+#hudEditor input[type=range]{width:110px;accent-color:#ffc400}
+#hudEditor .save{background:linear-gradient(135deg,#ffc400,#ff7a00);color:#222}
+body.hudEdit .hudEditEl{outline:2px dashed #ffc400;outline-offset:2px;cursor:move;touch-action:none}
+body.hudEdit .hudEditEl.selEl{outline:3px solid #00e676}
+`;document.head.appendChild(st);
+ const bar=document.createElement('div');bar.id='hudEditor';
+ bar.innerHTML=`<span>🎛️ বাটন টেনে সাজাও</span>
+ <button id="hePreset1">প্রিসেট ১</button><button id="hePreset2">প্রিসেট ২</button>
+ <button id="heSavePreset">💾 প্রিসেটে সেভ</button>
+ <label>আকার <input id="heSize" type="range" min="0.6" max="1.8" step="0.05" value="1"></label>
+ <label>স্বচ্ছতা <input id="heOp" type="range" min="0.25" max="1" step="0.05" value="1"></label>
+ <button id="heReset">↺ ডিফল্ট</button><button id="heExit">✖ বের হও</button><button id="heSave" class="save">💾 সেভ</button>`;
+ document.body.appendChild(bar);
+ const openBtn=document.createElement('button');openBtn.id='btnHudEdit';openBtn.title='কন্ট্রোল সাজাও';openBtn.textContent='🎛️';
+ $('menuBtns').appendChild(openBtn);
+ const setRow=document.createElement('div');setRow.className='row';
+ setRow.innerHTML='<button id="setHudEdit">🎛️ কন্ট্রোল লেআউট সাজাও (ড্র্যাগ করে)</button>';
+ $('settingsOv').querySelector('.box').appendChild(setRow);
+}
+const HUD_ELS=['joy','btnFire','btnJump','btnCrouch','btnProne','btnRun','btnAct','btnCar','btnPin','btnGrenade','btnFlag','btnBag','btnMed','minimap','weaponBox','bottomBars','teamBars'];
+let hudLayout={current:{},preset1:null,preset2:null},hudPreset=1,hudEditOn=false,hudSel=null;
+try{hudLayout={...hudLayout,...JSON.parse(localStorage.getItem('cthHudLayout')||'{}')};}catch(e){}
+function saveHudLayout(){try{localStorage.setItem('cthHudLayout',JSON.stringify(hudLayout));}catch(e){}}
+function applyHudEl(id){const el=$(id),c=hudLayout.current[id];if(!el)return;
+ el.classList.add('hudEditEl');
+ if(c){el.style.position='fixed';el.style.left=c.x+'%';el.style.top=c.y+'%';el.style.right='auto';el.style.bottom='auto';
+  el.style.transform=`scale(${c.s||1})`;el.style.opacity=c.o??'';}}
+function applyHudLayout(){for(const id of HUD_ELS)applyHudEl(id);}
+function captureHud(){const out={};
+ for(const id of HUD_ELS){const el=$(id);if(!el)continue;const r=el.getBoundingClientRect();
+  const prev=hudLayout.current[id]||{};
+  out[id]={x:+(r.left/innerWidth*100).toFixed(2),y:+(r.top/innerHeight*100).toFixed(2),s:prev.s||1,o:prev.o??1};}
+ return out;}
+function setHudEdit(on){hudEditOn=on;document.body.classList.toggle('hudEdit',on);
+ $('hudEditor').style.display=on?'flex':'none';
+ if(on){S.paused=true;toast('🎛️ বাটন টেনে যেখানে খুশি বসাও, তারপর 💾 সেভ',4200);}
+ else S.paused=false;}
+$('btnHudEdit').onclick=()=>setHudEdit(true);
+$('setHudEdit').onclick=()=>{$('settingsOv').style.display='none';setHudEdit(true);};
+$('heExit').onclick=()=>{applyHudLayout();setHudEdit(false);toast('🎛️ এডিটর বন্ধ');};
+$('heSave').onclick=()=>{hudLayout.current=captureHud();saveHudLayout();applyHudLayout();setHudEdit(false);toast('💾 কন্ট্রোল লেআউট সেভ হয়েছে!');sClick();};
+$('heSavePreset').onclick=()=>{hudLayout['preset'+hudPreset]=captureHud();hudLayout.current=captureHud();saveHudLayout();toast(`💾 প্রিসেট ${hudPreset}-এ সেভ হয়েছে`);};
+for(const n of[1,2])$('hePreset'+n).onclick=()=>{hudPreset=n;
+ document.querySelectorAll('#hudEditor button').forEach(b=>b.classList.remove('sel'));
+ $('hePreset'+n).classList.add('sel');
+ if(hudLayout['preset'+n]){hudLayout.current=JSON.parse(JSON.stringify(hudLayout['preset'+n]));applyHudLayout();toast(`🎛️ প্রিসেট ${n} লোড হয়েছে`);}
+ else toast(`🎛️ প্রিসেট ${n} খালি — সাজিয়ে "প্রিসেটে সেভ" চাপো`);};
+$('heReset').onclick=()=>{hudLayout.current={};saveHudLayout();
+ for(const id of HUD_ELS){const el=$(id);if(el){el.style.position='';el.style.left='';el.style.top='';el.style.right='';el.style.bottom='';el.style.transform='';el.style.opacity='';}}
+ toast('↺ ডিফল্ট লেআউট ফিরেছে');};
+function hudSelCfg(){if(!hudSel)return null;
+ if(!hudLayout.current[hudSel])hudLayout.current=captureHud();
+ return hudLayout.current[hudSel];}
+$('heSize').oninput=e=>{const c=hudSelCfg();if(!c){toast('আগে একটা বাটনে ট্যাপ করো');return;}
+ c.s=parseFloat(e.target.value);applyHudEl(hudSel);};
+$('heOp').oninput=e=>{const c=hudSelCfg();if(!c){toast('আগে একটা বাটনে ট্যাপ করো');return;}
+ c.o=parseFloat(e.target.value);applyHudEl(hudSel);};
+for(const id of HUD_ELS){const el=$(id);if(!el)continue;el.classList.add('hudEditEl');
+ let drag=null;
+ el.addEventListener('pointerdown',e=>{if(!hudEditOn)return;
+  e.preventDefault();e.stopPropagation();
+  hudSel=id;document.querySelectorAll('.selEl').forEach(x=>x.classList.remove('selEl'));el.classList.add('selEl');
+  const c=hudSelCfg();$('heSize').value=c.s||1;$('heOp').value=c.o??1;
+  const r=el.getBoundingClientRect();
+  drag={dx:e.clientX-r.left,dy:e.clientY-r.top};
+  el.style.position='fixed';el.style.right='auto';el.style.bottom='auto';
+  try{el.setPointerCapture(e.pointerId);}catch(err){}},true);
+ el.addEventListener('pointermove',e=>{if(!hudEditOn||!drag||hudSel!==id)return;
+  e.preventDefault();e.stopPropagation();
+  const x=clamp((e.clientX-drag.dx)/innerWidth*100,0,96),y=clamp((e.clientY-drag.dy)/innerHeight*100,0,94);
+  el.style.left=x+'%';el.style.top=y+'%';
+  const c=hudSelCfg();c.x=+x.toFixed(2);c.y=+y.toFixed(2);},true);
+ const end=e=>{if(drag){drag=null;}};
+ el.addEventListener('pointerup',end,true);el.addEventListener('pointercancel',end,true);}
+applyHudLayout();
+
+if(params.get('hudedit'))setTimeout(()=>setHudEdit(true),300);
 window.__cth={S,player,renderer,scene,camera,get fps(){return fpsEMA},get drawCalls(){return renderer.info.render.calls},cullables,vehicles,gf,targets,police,train,MISSIONS,projectiles,
  get myCar(){return myCar},get job(){return job},
- setCamYaw:v=>{camYaw=v},toggleCar,interact,fireWeapon,setWeapon,cycleWeapon,startJob,completeMission,DIVISIONS,fastTravel,traffic,npcs,bdMovers,WORLD,addPin,clearPins,nearestEnterable,get pins(){return pins},get activePin(){return activePin},get crouch(){return crouchOn},setCrouch:v=>{crouchOn=v},friend,CAFE,CLUB,MAFIA,LESSONS,openLessons,openLesson,playDance,renderProfile,gainXP,levelOf,applyOutfit,get insideCafe(){return insideCafe},get insideClub(){return insideClub}};
+ setCamYaw:v=>{camYaw=v},toggleCar,interact,fireWeapon,setWeapon,cycleWeapon,startJob,completeMission,DIVISIONS,fastTravel,traffic,npcs,bdMovers,WORLD,addPin,clearPins,nearestEnterable,get pins(){return pins},get activePin(){return activePin},get crouch(){return crouchOn},setCrouch:v=>{crouchOn=v},friend,CAFE,CLUB,MAFIA,LESSONS,openLessons,openLesson,playDance,renderProfile,gainXP,levelOf,applyOutfit,get insideCafe(){return insideCafe},get insideClub(){return insideClub},get prone(){return proneOn},toggleProne,throwGrenade,useMedkit,applyHudSettings,setHudEdit,get hudLayout(){return hudLayout},applyHudLayout,captureHud};
 window.__cth3dLoaded=true;window.__cthLoad(100,'✅ তৈরি! খেলা শুরু করো');
 {const pb=$('playBtn');pb.disabled=false;pb.style.opacity='1';pb.textContent='▶️ খেলা শুরু করো';}
 if(params.get('auto')==='1')startGame();
