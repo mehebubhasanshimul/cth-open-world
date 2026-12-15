@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="bn"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>CTH Open World 3D — বাংলাদেশ | MEHEBUB HASAN SHIMUL</title>
+<title>SHADOW OPEN WORLD 3D — বাংলাদেশ | MEHEBUB HASAN SHIMUL</title>
 <meta name="description" content="বাংলাদেশের গ্রাম থেকে শহর — ব্রাউজারে 3D ওপেন ওয়ার্ল্ড গেম। মিশন, NPC, বাজার, গাড়ি, নদী, আবহাওয়া। CYBER TEAM HELP">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
@@ -69,11 +69,28 @@ body.lefty #btns{right:auto;left:calc(18px + env(safe-area-inset-left))}
 .setRow select{padding:9px;border-radius:12px;font:inherit;font-weight:800}
 @media(max-height:500px){#logo{font-size:13px}.bar{width:84px}#menuBtns button{padding:6px 8px;font-size:12px}#mission{top:104px}#minimap{top:104px;width:104px;height:80px}}
 @media(max-width:640px){#logo{font-size:14px}.bar{width:96px}#stats{font-size:11px}#mission{top:112px;max-width:56vw;font-size:12px}#minimap{top:112px;width:104px;height:80px}#menuBtns{top:auto;bottom:172px;left:10px;transform:none;flex-wrap:wrap;max-width:172px}#menuBtns button{padding:6px 8px;font-size:12px}}
+
+#bijoyBanner{position:relative;overflow:hidden;border-radius:20px;padding:16px 12px 13px;margin-bottom:14px;
+ background:linear-gradient(135deg,#006a4e 0%,#00875f 55%,#00563f 100%);border:2px solid rgba(255,255,255,.35);
+ box-shadow:0 12px 32px rgba(0,60,40,.5)}
+#bijoyBanner:before{content:'';position:absolute;left:50%;top:50%;width:118px;height:118px;border-radius:50%;
+ background:radial-gradient(circle,#f42a41 0 62%,rgba(244,42,65,.25) 72%,transparent 75%);
+ transform:translate(-50%,-58%);animation:bijoyPulse 2.2s ease-in-out infinite}
+#bijoyBanner .bb-in{position:relative;z-index:1}
+#bijoyBanner .bb-date{font-size:13px;font-weight:900;letter-spacing:2px;color:#ffe9a8}
+#bijoyBanner .bb-title{font-size:30px;font-weight:900;line-height:1.25;color:#fff;text-shadow:0 3px 12px rgba(0,0,0,.55)}
+#bijoyBanner .bb-sub{font-size:14px;font-weight:700;color:#eafff3}
+#bijoyBanner .bb-tribute{font-size:12px;color:#d8f5e6;margin-top:5px}
+@keyframes bijoyPulse{0%,100%{transform:translate(-50%,-58%) scale(1);opacity:.95}50%{transform:translate(-50%,-58%) scale(1.13);opacity:1}}
+.flagWave{height:8px;border-radius:99px;margin-top:10px;position:relative;z-index:1;
+ background:repeating-linear-gradient(90deg,#006a4e 0 46px,#f42a41 46px 92px,#fff 92px 100px);
+ background-size:200% 100%;animation:flagSlide 3s linear infinite}
+@keyframes flagSlide{from{background-position:0 0}to{background-position:200% 0}}
 </style>
 </head><body>
 <canvas id="game"></canvas>
 <div class="hud" id="top">
- <div class="card"><div id="logo">🇧🇩 CTH <span>OPEN WORLD 3D</span></div><div id="credit">MEHEBUB HASAN SHIMUL · CYBER TEAM HELP</div>
+ <div class="card"><div id="logo">🇧🇩 SHADOW <span>OPEN WORLD</span></div><div id="credit">MEHEBUB HASAN SHIMUL · CYBER TEAM HELP</div>
  <div class="bar" id="hp"><i style="width:100%"></i></div><div class="bar" id="en"><i style="width:100%"></i></div></div>
  <div class="card" id="stats"><div>🪙 <b id="coins">0</b> &nbsp;<span id="clock">🕘 09:00</span> <span id="wicon">☀️</span></div><div id="loc">🏡 গ্রাম</div><div id="wanted"></div><div id="weaponHud">🔪 ছুরি</div><div id="levelHud">⭐ লেভেল ১ · XP 0</div><div id="speed"></div></div>
 </div>
@@ -89,7 +106,13 @@ body.lefty #btns{right:auto;left:calc(18px + env(safe-area-inset-left))}
 <div id="btns"><button id="btnJump" title="লাফ">⬆️</button><button id="btnRun" title="দৌড়">🏃</button><button id="btnCar" title="গাড়ি">🚗</button><button id="btnAct" title="কথা/কাজ">✋</button><button id="btnWeapon" title="অস্ত্র বদলাও (Q)">🔫</button><button id="btnFire" title="ফায়ার (X)">🎯</button></div>
 
 <div class="overlay" id="start"><div class="box">
- <h1>🇧🇩 CTH <span>OPEN WORLD 3D</span></h1>
+ <div id="bijoyBanner"><div class="bb-in">
+  <div class="bb-date">🇧🇩 ১৬ ডিসেম্বর · মহান বিজয় দিবস 🇧🇩</div>
+  <div class="bb-title">বিজয়ের শুভেচ্ছা!</div>
+  <div class="bb-sub">লাল-সবুজের পতাকা উড়ুক গর্বে, সারা বাংলায়</div>
+  <div class="bb-tribute">🕊️ শ্রদ্ধা সকল শহীদের প্রতি — তোমাদের আত্মত্যাগেই আমাদের স্বাধীনতা</div>
+  <div class="flagWave"></div></div></div>
+ <h1>🇧🇩 SHADOW <span>OPEN WORLD</span></h1>
  <p><b>MEHEBUB HASAN SHIMUL · CYBER TEAM HELP</b></p>
  <p>বাংলাদেশের গ্রাম থেকে শহর — নদী, সেতু, বাজার, মসজিদ, স্কুল, বাসস্ট্যান্ড আর শপিং মার্কেট। ২২টা মিশন, সাইবার ক্যাফেতে সিকিউরিটি শেখা, নাইট ক্লাবে নাচ, মাফিয়া-আর্মি মিশন, নীলা আর বন্ধু রাফির সাথে ঘোরা, হাট, রেলস্টেশন, ক্রিকেট, মাছ ধরা — রিকশা, CNG, নৌকা, গাড়ি, হেলিকপ্টার, ফাইটার জেট সব চালাও!</p>
  <div id="loadBox" style="margin:12px auto;max-width:420px"><div id="loadText" style="font-weight:800">⏳ 3D লাইব্রেরি লোড হচ্ছে…</div><div style="height:12px;background:rgba(255,255,255,.15);border-radius:99px;overflow:hidden;margin-top:8px"><i id="loadBar" style="display:block;height:100%;width:8%;background:linear-gradient(90deg,#00e676,#ffc400);transition:width .4s"></i></div></div>
