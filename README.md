@@ -45,3 +45,8 @@
 
 ## GitHub / লাইভ করা
 রিপো: `cth-open-world` — Vercel-এ Import করলেই লাইভ (Framework: Other, কোনো build command লাগবে না)।
+
+## QA আপডেট (2026-12-15)
+- Three.js r160 এখন repo-তেই local (`three.module.min.js`, ~655KB) — CDN ছাড়াই লোড হয়; local ব্যর্থ হলে jsDelivr/unpkg ব্যাকআপ।
+- WebGL না থাকলে / context lost হলে বাংলা এরর + 2D ভার্সনের লিংক।
+- মোবাইলে প্রথমবার অটো Low কোয়ালিটি, লোডিং বার + Play বাটন তৈরি হলে সক্রিয় হয়।

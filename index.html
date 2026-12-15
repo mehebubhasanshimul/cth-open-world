@@ -50,7 +50,6 @@ a{color:var(--gold);font-weight:800}
 .overlay h1 span{color:transparent}
 @media(max-width:640px){#logo{font-size:14px}.bar{width:96px}#stats{font-size:11px}#mission{top:112px;max-width:56vw;font-size:12px}#minimap{top:112px;width:104px;height:80px}#menuBtns{top:auto;bottom:170px}#menuBtns button{padding:6px 8px;font-size:12px}}
 </style>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 </head><body>
 <canvas id="game"></canvas>
 <div class="hud" id="top">
@@ -73,10 +72,11 @@ a{color:var(--gold);font-weight:800}
  <h1>🇧🇩 CTH <span>OPEN WORLD 3D</span></h1>
  <p><b>MEHEBUB HASAN SHIMUL · CYBER TEAM HELP</b></p>
  <p>বাংলাদেশের গ্রাম থেকে শহর — নদী, সেতু, বাজার, মসজিদ, স্কুল, বাসস্ট্যান্ড আর শপিং মার্কেট। ১৪টা মিশন, নীলার সাথে ঘোরা, হাট, রেলস্টেশন, ক্রিকেট, মাছ ধরা — রিকশা, CNG, নৌকা, গাড়ি, হেলিকপ্টার, ফাইটার জেট সব চালাও!</p>
- <button id="playBtn">▶️ খেলা শুরু করো</button>
+ <div id="loadBox" style="margin:12px auto;max-width:420px"><div id="loadText" style="font-weight:800">⏳ 3D লাইব্রেরি লোড হচ্ছে…</div><div style="height:12px;background:rgba(255,255,255,.15);border-radius:99px;overflow:hidden;margin-top:8px"><i id="loadBar" style="display:block;height:100%;width:8%;background:linear-gradient(90deg,#00e676,#ffc400);transition:width .4s"></i></div></div>
+ <button id="playBtn" disabled style="opacity:.55">⏳ লোড হচ্ছে…</button>
  <p class="small">🎮 WASD/তীর = চলা · Shift = দৌড় · Space = লাফ · E = কথা/কাজ · F = যানবাহন (গাড়ি/রিকশা/CNG/নৌকা)<br>🖱️/👆 ড্র্যাগ = ক্যামেরা ঘোরানো · মোবাইলে জয়স্টিক + বাটন</p>
- <p class="small">🌐 প্রথমবার লোডে ইন্টারনেট লাগবে (Three.js CDN)। সৎ কথা: এটা ব্রাউজার/ফোনের জন্য হালকা 3D — GTA 6-এর মতো গ্রাফিক্স নয়।</p>
- <p class="small" id="loadFail" style="display:none;color:#ff9">⚠️ 3D লাইব্রেরি লোড হয়নি — ইন্টারনেট চেক করে রিলোড করো।</p>
+ <p class="small">🌐 Three.js এখন গেমের সাথেই আছে — CDN লাগবে না। সৎ কথা: এটা ব্রাউজার/ফোনের জন্য হালকা 3D — GTA 6-এর মতো গ্রাফিক্স নয়।</p>
+ <p class="small" id="loadFail" style="display:none;color:#ff9">⚠️ 3D লাইব্রেরি লোড হয়নি। ইন্টারনেট/ব্রাউজার আপডেট করে রিলোড করো, বা নিচের 2D ভার্সন খেলো।</p>
  <p><a href="index-2d.html">🎮 পুরনো 2D ভার্সন খেলো</a></p>
 </div></div>
 
@@ -99,11 +99,25 @@ a{color:var(--gold);font-weight:800}
  <div class="row"><button class="closeOv">বন্ধ করো</button></div></div></div>
 
 <script>
-setTimeout(function(){if(!window.__cth3dLoaded){var e=document.getElementById('loadFail');if(e)e.style.display='block';}},14000);
+window.__cthLoad=function(pct,msg){var b=document.getElementById('loadBar'),t=document.getElementById('loadText');if(b)b.style.width=pct+'%';if(t&&msg)t.textContent=msg;};
+window.__cthFail=function(msg){var e=document.getElementById('loadFail');if(e){e.style.display='block';if(msg)e.textContent=msg;}window.__cthLoad(100,'❌ লোড ব্যর্থ');var pb=document.getElementById('playBtn');if(pb){pb.disabled=true;pb.textContent='❌ লোড হয়নি — রিলোড করো';}};
+(function(){try{var c=document.createElement('canvas');var gl=c.getContext('webgl2')||c.getContext('webgl')||c.getContext('experimental-webgl');
+ if(!gl){window.__cthWebGL=false;setTimeout(function(){window.__cthFail('⚠️ তোমার ব্রাউজার/ফোনে WebGL চালু নেই — 3D চলবে না। Chrome আপডেট করো বা নিচের 2D ভার্সন খেলো।');},50);}
+ else{window.__cthWebGL=true;try{var ext=gl.getExtension('WEBGL_lose_context');if(ext)ext.loseContext();}catch(e){}}}catch(e){window.__cthWebGL=false;}})();
+setTimeout(function(){if(!window.__cth3dLoaded)window.__cthFail();},25000);
+addEventListener('error',function(ev){if(!window.__cth3dLoaded&&ev&&ev.message)console.warn('init',ev.message);});
 </script>
 <script type="module">
-import * as THREE from 'three';
-window.__cth3dLoaded=true;
+let THREE;
+try{
+ if(window.__cthWebGL===false)throw new Error('WebGL unavailable');
+ window.__cthLoad(25,'⏳ 3D লাইব্রেরি লোড হচ্ছে (লোকাল)…');
+ try{THREE=await import('./three.module.min.js');}
+ catch(e1){console.warn('local three failed',e1);window.__cthLoad(40,'⏳ ব্যাকআপ সার্ভার থেকে লোড হচ্ছে…');
+  try{THREE=await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js');}
+  catch(e2){THREE=await import('https://unpkg.com/three@0.160.0/build/three.module.min.js');}}
+ window.__cthLoad(60,'⏳ বাংলাদেশের ওয়ার্ল্ড তৈরি হচ্ছে…');
+}catch(err){console.error(err);window.__cthFail(window.__cthWebGL===false?'⚠️ WebGL চালু নেই — Chrome আপডেট করো বা 2D ভার্সন খেলো।':'⚠️ 3D লাইব্রেরি লোড হয়নি — রিলোড করো বা 2D ভার্সন খেলো।');throw err;}
 const $=id=>document.getElementById(id);
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), lerp=(a,b,t)=>a+(b-a)*t;
 let seed=1234567; const rnd=()=>{seed=(seed*1103515245+12345)&0x7fffffff;return seed/0x7fffffff};
@@ -112,7 +126,10 @@ const WORLD={x:165,z:125};
 
 // ---------- renderer / scene ----------
 const canvas=$('game');
-const renderer=new THREE.WebGLRenderer({canvas,antialias:true});
+const IS_MOBILE=/Android|iPhone|iPad|Mobile/i.test(navigator.userAgent)||Math.min(innerWidth,innerHeight)<520;
+const renderer=new THREE.WebGLRenderer({canvas,antialias:!IS_MOBILE,powerPreference:'high-performance',failIfMajorPerformanceCaveat:false});
+canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();window.__cthFail('⚠️ গ্রাফিক্স মেমোরি শেষ (WebGL context lost) — অন্য অ্যাপ বন্ধ করে রিলোড করো, Low কোয়ালিটি ব্যবহার করো।');});
+canvas.addEventListener('webglcontextrestored',()=>location.reload());
 renderer.outputColorSpace=THREE.SRGBColorSpace;
 renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=1.12;
 renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap;
@@ -120,7 +137,7 @@ const scene=new THREE.Scene();
 scene.fog=new THREE.Fog(0xa8cdea,90,340);
 const camera=new THREE.PerspectiveCamera(58,1,0.1,900);
 function resize(){renderer.setSize(innerWidth,innerHeight);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();}
-addEventListener('resize',resize);
+addEventListener('resize',resize);addEventListener('orientationchange',()=>setTimeout(resize,250));
 
 const hemi=new THREE.HemisphereLight(0xcfe8ff,0x4a7a3a,0.95); scene.add(hemi);
 const sun=new THREE.DirectionalLight(0xfff2d8,2.4);
@@ -1215,6 +1232,7 @@ function load(){try{const d=JSON.parse(localStorage.getItem('cth3d'));if(!d)retu
  if(typeof d.x==='number'){player.pos.x=clamp(d.x,-WORLD.x,WORLD.x);player.pos.z=clamp(d.z,-WORLD.z,WORLD.z);}
 }catch(e){}}
 load();
+try{if(!localStorage.getItem('cth3d')&&IS_MOBILE)S.quality='low';}catch(e){if(IS_MOBILE)S.quality='low';}
 if(params.get('at')){const a=params.get('at').split(',').map(Number);
  if(a.length===2&&a.every(isFinite)){player.pos.x=clamp(a[0],-WORLD.x,WORLD.x);player.pos.z=clamp(a[1],-WORLD.z,WORLD.z);}}
 if(params.get('mission'))S.mission=clamp(parseInt(params.get('mission'))||0,0,14);
@@ -1774,6 +1792,8 @@ updateHUD();drawMinimap(0);
 window.__cth={S,player,vehicles,gf,targets,police,train,MISSIONS,projectiles,
  get myCar(){return myCar},get job(){return job},
  setCamYaw:v=>{camYaw=v},toggleCar,interact,fireWeapon,setWeapon,cycleWeapon,startJob,completeMission};
+window.__cth3dLoaded=true;window.__cthLoad(100,'✅ তৈরি! খেলা শুরু করো');
+{const pb=$('playBtn');pb.disabled=false;pb.style.opacity='1';pb.textContent='▶️ খেলা শুরু করো';}
 if(params.get('auto')==='1')startGame();
 animate();
 </script>
