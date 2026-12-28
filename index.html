@@ -3582,6 +3582,7 @@ function gtAnimate(){
   const u=v.mesh.userData,driving=S.inCar&&myCar===v;
   const spd=driving?(v._vf??v.speed??0):0,steer=driving?(v._steer||0):0;
   if(u.pivots)for(const p of u.pivots)p.rotation.y=lerp(p.rotation.y,steer*0.5,1-Math.exp(-10*dt));
+  if(u.modelWrap){u.modelWrap.position.y=Math.sin(gtSusp*22)*0.012*Math.min(1,Math.abs(spd)/12);u.modelWrap.rotation.z=(v.type==='bike'?clamp(steer*Math.min(1,Math.abs(spd)/20)*0.55,-0.6,0.6):clamp(-steer*Math.min(1,Math.abs(spd)/25)*0.06,-0.08,0.08));}
   if(u.bodyG)u.bodyG.position.y=Math.sin(gtSusp*22)*0.012*Math.min(1,Math.abs(spd)/12)
     +(driving&&keys.Space?-0.03:0);
   if(u.lean){const target=clamp(steer*Math.min(1,Math.abs(spd)/20)*0.55,-0.6,0.6);
@@ -3603,6 +3604,34 @@ function gtAnimate(){
   p.m.scale.multiplyScalar(1+dt*2.2);p.m.material.opacity=Math.max(0,p.life*0.4);
   if(p.life<=0)p.m.visible=false;}
 }
+// ---------- user-supplied ARIF models (own car + motorcycle) ----------
+window.__cthModels={gt:false,bike:false};
+(async()=>{try{
+ const {GLTFLoader}=await import('./GLTFLoader.js');
+ const loader=new GLTFLoader();
+ const load=async url=>{const parts=url.split(',');let t='';for(const u of parts)t+=await (await fetch(u)).text();const bin=atob(t.trim());const bytes=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);return new Promise((res,rej)=>loader.parse(bytes.buffer,'',g=>res(g.scene),rej));};
+ function fit(model,targetLen,preRotX=0,rotY=0){
+  const inner=new THREE.Group();inner.rotation.x=preRotX;inner.add(model);
+  const wrap=new THREE.Group();wrap.add(inner);wrap.rotation.y=rotY;
+  wrap.updateMatrixWorld(true);
+  let bb=new THREE.Box3().setFromObject(wrap);let size=bb.getSize(new THREE.Vector3());
+  const len=Math.max(size.x,size.z);const sc=targetLen/len;wrap.scale.setScalar(sc);wrap.updateMatrixWorld(true);
+  bb=new THREE.Box3().setFromObject(wrap);const c=bb.getCenter(new THREE.Vector3());
+  inner.position.x-=c.x/sc;inner.position.z-=c.z/sc;inner.position.y-=bb.min.y/sc;
+  wrap.traverse(o=>{if(o.isMesh){o.castShadow=true;o.frustumCulled=true;}});
+  return wrap;}
+ async function install(url,type,targetLen,preRotX,rotY){
+  const model=await load(url);
+  for(const v of gtVehicles.filter(v=>v.type===type)){
+   const wrap=fit(model.clone(true),targetLen,preRotX,rotY);
+   for(const ch of [...v.mesh.children])ch.visible=false;
+   v.mesh.add(wrap);v.mesh.userData.modelWrap=wrap;}
+  window.__cthModels[type]=true;}
+ await install('./models/arif-spectra-gt.part00,./models/arif-spectra-gt.part01,./models/arif-spectra-gt.part02,./models/arif-spectra-gt.part03','gt',5.4,Math.PI/2,Math.PI/2);
+ try{await install('./models/arif-x-ten-motorcycle.part00,./models/arif-x-ten-motorcycle.part01,./models/arif-x-ten-motorcycle.part02,./models/arif-x-ten-motorcycle.part03,./models/arif-x-ten-motorcycle.part04,./models/arif-x-ten-motorcycle.part05,./models/arif-x-ten-motorcycle.part06,./models/arif-x-ten-motorcycle.part07','bike',2.5,0,0);}catch(e){console.warn('bike model failed',e);window.__cthModels.bikeError=String(e&&e.message||e);}
+ toast('🏎️ নিজস্ব ARIF SPECTRA GT + X-TEN মোটরসাইকেল লোড হয়েছে!');
+}catch(e){console.warn('ARIF model load failed, procedural fallback',e);}})();
+
 gtAnimate();
 // ---------- lobby + settings theme (original battle-royale style) ----------
 {const st=document.createElement('style');st.textContent=`
@@ -3627,7 +3656,7 @@ gtAnimate();
   if(b.dataset.lob==='settings'){syncSettingsUI();showOv('settingsOv');}
   else if(b.dataset.lob==='map')showOv('mapOv');
   else if(b.dataset.lob==='guide')showOv('guideOv');
-  else toast('🏎️ গ্যারেজ: গ্রামে GT গাড়ি + মোটরসাইকেল, শহরেও আছে — কাছে গিয়ে F চাপো!');});
+  else toast('🏎️ গ্যারেজ: নিজস্ব ARIF SPECTRA GT + ARIF X-TEN মোটরসাইকেল গ্রামে, শহরেও আছে — কাছে গিয়ে F চাপো!');});
  // settings tabs (scroll to section + highlight)
  const sbox=$('settingsOv').querySelector('.box');
  const tabs=document.createElement('div');tabs.id='setTabs';
