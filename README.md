@@ -154,3 +154,9 @@ Chrome / Edge / Samsung Internet (Android), Chrome / Firefox / Safari (desktop, 
 - ✅ Mission voice: মিশন ১-এ final voice নেই, ২২-এ আছে · Map 64/64 unique, নরসিংদী (27,-73) search+fast travel
 - ✅ সব ৭৮টা UI বাটন click — error ০ · Save→reload→load (coins/mission/position ঠিক) · Fallback card + 2D page HTTP 200
 - ⚠️ আসল ফোনে টেস্ট: **NOT TESTED** — headless FPS ফোনের পারফরম্যান্স নয়। ফোনে: রিলোড/ক্যাশ ক্লিয়ার → **Low + landscape ফুলস্ক্রিন** প্রথমে, smooth হলে Medium।
+
+## 🏎️ GT + মোটরসাইকেল আপডেট (2026-12-28)
+- 🏎️ নিজস্ব procedural **GT গ্র্যান্ড ট্যুরার** (লম্বা হুড, LED হেডলাইট, স্পোক রিম, এক্সহস্ট) — গ্রাম ও শহরে, চালানো যায়, স্টিয়ারিং/সাসপেনশন/এক্সহস্ট ধোঁয়ার অ্যানিমেশনসহ। Sketchfab মডেল ডাউনলোড/কপি করা হয়নি (লাইসেন্স)।
+- 🏍️ নিজস্ব **মোটরসাইকেল** — রাইডার, হেলমেট, বাঁকে lean, ফর্ক স্টিয়ারিং, মাফলার ধোঁয়া।
+- 🎮 লবি নেভিগেশন (গ্যারেজ/ম্যাপ/সেটিংস/গাইড) + কমলা battle-royale ধাঁচের নিজস্ব থিম, সেটিংস ট্যাব (গ্রাফিক্স/কন্ট্রোল/সাউন্ড/HUD), FPS টগল, যানবাহনের নাম+গতি HUD।
+- ফোনে Low ডিফল্ট, ২২ মিশন ও ৬৪ জেলা অক্ষত।
